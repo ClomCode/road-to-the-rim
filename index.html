@@ -1,0 +1,1901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#F2F2F5">
+<meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="description" content="A 12-week repeating jump program for volleyball and dunking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Road to the Rim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: Today-first training app. One 560px column of rounded cards on a soft ground, a full-screen workout mode, floating pill tab bar. True black in dark mode for OLED. */
+:root {
+  --bg: #F2F2F5;
+  --surface: #FFFFFF;
+  --surface-2: #EBEBF0;
+  --ink: #0C0C0E;
+  --muted: #6D6D76;
+  --line: #E3E3E8;
+  --accent: #FF5A1F;
+  --accent-ink: #C2410C;
+  --on-accent: #FFFFFF;
+  --accent-soft: #FFE8DD;
+  --good: #1F9D55;
+  --warn: #B7791F;
+  --bad: #D93A2F;
+  --p1: #3B7BE0;
+  --p2: #8B5CF6;
+  --p3: #FF5A1F;
+  --shadow: 0 1px 2px rgba(12, 12, 14, .04), 0 8px 24px rgba(12, 12, 14, .06);
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --display: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Roboto Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #141416; --surface-2: #242428; --ink: #F4F4F6; --muted: #8D8D96; --line: #2A2A2F;
+    --accent: #FF6B2C; --accent-ink: #FF8A57; --on-accent: #0C0C0E; --accent-soft: #2B170E;
+    --good: #3DD17F; --warn: #E8B04B; --bad: #FF6B5E; --p1: #6EA2F5; --p2: #A78BFA; --p3: #FF6B2C;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #141416; --surface-2: #242428; --ink: #F4F4F6; --muted: #8D8D96; --line: #2A2A2F;
+  --accent: #FF6B2C; --accent-ink: #FF8A57; --on-accent: #0C0C0E; --accent-soft: #2B170E;
+  --good: #3DD17F; --warn: #E8B04B; --bad: #FF6B5E; --p1: #6EA2F5; --p2: #A78BFA; --p3: #FF6B2C;
+  --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+button, select, input, textarea { touch-action: manipulation; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.035em; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ico { display: inline-grid; place-items: center; line-height: 0; }
+.ico svg { width: 18px; height: 18px; }
+
+.app {
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px calc(124px + env(safe-area-inset-bottom, 0px));
+  display: grid; gap: 16px;
+}
+.view { display: grid; gap: 16px; min-width: 0; }
+.status { font-size: 0.85rem; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); color: var(--muted); box-shadow: var(--shadow); }
+
+/* shared controls */
+.iconbtn { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; }
+.iconbtn:disabled { opacity: .35; cursor: default; }
+.pillbtn { height: 36px; padding: 0 14px; border-radius: 99px; border: 0; background: var(--surface); box-shadow: var(--shadow); font: 600 0.8rem var(--body); cursor: pointer; }
+.pillbtn.here { color: var(--muted); }
+.cta { height: 52px; width: 100%; border-radius: 99px; border: 0; background: var(--accent); color: var(--on-accent); font: 700 1rem var(--body); letter-spacing: -0.01em; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cta.ghost { background: var(--surface-2); color: var(--ink); }
+.cta.good { background: var(--good); color: var(--surface); }
+.progress { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; }
+.progress.full i { background: var(--good); }
+.dose { font: 500 0.74rem var(--mono); color: var(--muted); background: var(--surface-2); padding: 4px 9px; border-radius: 99px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: 0.88rem; padding: 12px 14px; background: var(--accent-soft); border-radius: var(--r-md); }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 99px; padding: 3px; gap: 2px; }
+.seg button { height: 32px; padding: 0 14px; border-radius: 99px; border: 0; background: transparent; font: 600 0.8rem var(--body); color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
+.seg.wide { display: grid; grid-template-columns: 1fr 1fr; }
+.empty { padding: 30px 18px; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); font-size: 0.92rem; display: grid; gap: 6px; }
+.empty b { color: var(--ink); font-size: 1rem; }
+
+/* today */
+.hello { display: grid; gap: 4px; padding-top: 6px; }
+.hello-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eyebrow { font-size: 0.86rem; color: var(--muted); font-weight: 500; }
+.mini-nav { display: flex; align-items: center; gap: 6px; }
+.hello-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.metachip { font: 600 0.74rem var(--body); padding: 6px 11px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); color: var(--muted); white-space: nowrap; }
+.weekrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; background: var(--surface); border-radius: var(--r-lg); padding: 8px; box-shadow: var(--shadow); }
+.wd { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0 9px; border-radius: 16px; border: 0; background: transparent; cursor: pointer; min-width: 0; }
+.wd .dn { font: 600 0.66rem var(--body); color: var(--muted); }
+.wd .dd { font: 700 1.05rem/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.wd .dot { width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+.wd .dot.plan { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.wd .dot.vbonly { background: var(--accent); }
+.wd .dot.part { background: color-mix(in srgb, var(--good) 50%, transparent); }
+.wd .dot.done { background: var(--good); }
+.wd.today .dd { color: var(--accent-ink); }
+.wd[aria-pressed="true"] { background: var(--ink); }
+.wd[aria-pressed="true"] .dn { color: color-mix(in srgb, var(--bg) 65%, transparent); }
+.wd[aria-pressed="true"] .dd { color: var(--bg); }
+.wd[aria-pressed="true"] .dot.plan { background: color-mix(in srgb, var(--bg) 50%, transparent); }
+.stack { display: grid; gap: 12px; }
+.scard { background: var(--surface); border-radius: var(--r-lg); padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
+.scard .kicker { font: 600 0.7rem var(--body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.scard h2 { font-size: 1.65rem; letter-spacing: -0.03em; }
+.scard .sub { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
+.scard .preview { font-size: 0.84rem; color: var(--muted); }
+.scard .prog-row { display: flex; justify-content: space-between; font: 500 0.8rem var(--mono); color: var(--muted); }
+.badge { font: 600 0.72rem var(--body); padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-ink); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.scard.hero { background: var(--ink); color: var(--bg); box-shadow: 0 14px 34px rgba(12, 12, 14, .2); }
+.scard.hero .kicker, .scard.hero .sub, .scard.hero .preview, .scard.hero .prog-row { color: color-mix(in srgb, var(--bg) 66%, transparent); }
+.scard.hero .badge { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+.scard.hero .progress { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+.scard.hero .cta.ghost { background: color-mix(in srgb, var(--bg) 14%, transparent); color: var(--bg); }
+.scard.vb { background: var(--accent-soft); box-shadow: none; }
+.scard.vb .kicker { color: var(--accent-ink); }
+.scard.vb p { font-size: 0.92rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-size: 0.88rem; font-weight: 600; padding: 9px 15px; border-radius: 99px; border: 0; background: var(--surface); box-shadow: var(--shadow); cursor: pointer; }
+.chip small { font-weight: 500; opacity: .65; margin-left: 5px; }
+.chip.add { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
+.chip.add[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.weekcard .big-stat { display: flex; align-items: baseline; gap: 8px; }
+.weekcard .big-stat b { font: 800 2rem/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.wkrows { list-style: none; margin: 0; padding: 0; display: grid; }
+.wkrows button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.wkrows li:first-child button { border-top: 0; }
+.wkrows button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.wkrows .d { font: 600 0.76rem var(--mono); color: var(--muted); }
+.st { font: 600 0.72rem var(--body); padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.st.done { background: var(--good); color: var(--surface); }
+.st.part { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--ink); }
+
+/* workout mode */
+.workout { position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+.wo-head { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 10px; }
+.wo-bar { display: flex; align-items: center; gap: 10px; max-width: 528px; margin: 0 auto; width: 100%; }
+.wo-title { flex: 1; min-width: 0; display: grid; text-align: center; }
+.wo-title b { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+.wo-title span { font: 500 0.8rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.btn-sm { height: 36px; padding: 0 16px; border-radius: 99px; border: 0; font: 700 0.85rem var(--body); cursor: pointer; background: var(--accent); color: var(--on-accent); flex: none; }
+.wo-head .progress { max-width: 528px; margin: 0 auto; width: 100%; }
+.wo-body { max-width: 560px; margin: 0 auto; padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(150px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+.wo-sub { color: var(--muted); font-size: 0.86rem; text-align: center; }
+.exc { background: var(--surface); border-radius: var(--r-lg); padding: 16px 12px 12px; display: grid; gap: 10px; box-shadow: var(--shadow); min-width: 0; }
+.exc-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 0 4px; }
+.exc-name { font: 700 1.02rem var(--body); letter-spacing: -0.01em; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; min-width: 0; color: var(--ink); }
+.exc-name::after { content: " ⓘ"; color: var(--muted); font-weight: 400; font-size: 0.8em; }
+.exc-note, .lastc { font-size: 0.84rem; color: var(--muted); padding: 0 4px; }
+.lastc { font: 500 0.76rem var(--mono); }
+.sets { display: grid; gap: 4px; }
+.srow { display: grid; align-items: center; gap: 6px; padding: 5px 4px; border-radius: 12px; }
+.t-kgreps .srow { grid-template-columns: 24px minmax(0, 1fr) 66px 54px 38px; }
+.t-reps .srow, .t-touch .srow { grid-template-columns: 24px minmax(0, 1fr) 76px 38px; }
+.t-time .srow { grid-template-columns: 24px minmax(0, 1fr) 58px 38px 38px; }
+.t-done .srow { grid-template-columns: 24px minmax(0, 1fr) 38px; }
+.shead { font: 600 0.62rem var(--body); letter-spacing: .06em; color: var(--muted); padding-top: 0; padding-bottom: 0; }
+.shead span { text-align: center; }
+.shead span:nth-child(2) { text-align: left; }
+.sn { font: 700 0.85rem var(--mono); text-align: center; color: var(--muted); }
+.prev { font: 500 0.78rem var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sin { width: 100%; min-width: 0; height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); color: var(--ink); font: 600 16px var(--mono); text-align: center; padding: 0 4px; }
+.sin::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); font-weight: 500; }
+.chk, .play { width: 38px; height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.chk[aria-pressed="true"] { background: var(--good); color: var(--surface); }
+.play { background: var(--ink); color: var(--bg); }
+.srow.done { background: color-mix(in srgb, var(--good) 13%, transparent); }
+.srow.done .sin { background: transparent; }
+.addset { height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); font: 600 0.85rem var(--body); color: var(--ink); cursor: pointer; width: 100%; }
+textarea.notes { width: 100%; min-height: 84px; padding: 14px 16px; border-radius: var(--r-lg); border: 0; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); font: 16px/1.4 var(--body); resize: vertical; }
+
+/* rest timer */
+.restbar { position: fixed; z-index: 25; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.wo-open .restbar { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+.rest-in { max-width: 528px; margin: 0 auto; pointer-events: auto; background: var(--ink); color: var(--bg); border-radius: 22px; padding: 12px 12px 12px 16px; display: grid; gap: 10px; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); }
+.rest-in.over { background: var(--good); color: var(--surface); }
+.rest-row { display: flex; align-items: center; gap: 8px; }
+.rest-time { font: 800 1.7rem/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; min-width: 3.6ch; }
+.rest-next { flex: 1; min-width: 0; font-size: 0.8rem; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rest-btn { height: 36px; min-width: 44px; padding: 0 10px; border-radius: 99px; border: 0; background: color-mix(in srgb, var(--bg) 16%, transparent); color: inherit; font: 600 0.8rem var(--body); cursor: pointer; }
+.rest-btn.skip { background: var(--accent); color: var(--on-accent); }
+.rest-in.over .rest-btn.skip { background: color-mix(in srgb, var(--surface) 22%, transparent); color: inherit; }
+.rest-track { height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--bg) 18%, transparent); overflow: hidden; }
+.rest-track i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* sheets */
+.sheet-wrap { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, .42); }
+.sheet { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 26px 26px 0 0;
+  padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+.sheet::before { content: ""; width: 40px; height: 4px; border-radius: 99px; background: var(--line); justify-self: center; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sheet-head .iconbtn { background: var(--surface-2); box-shadow: none; }
+.sheet-body { display: grid; gap: 12px; font-size: 0.94rem; }
+.sheet-actions { display: grid; gap: 8px; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.plain li { padding-left: 16px; position: relative; }
+.plain li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.light { display: grid; gap: 2px; padding-left: 12px; border-left: 4px solid var(--c); }
+.block { display: grid; gap: 2px; padding-left: 12px; border-left: 4px solid var(--c); }
+.block p, .light span { font-size: 0.88rem; color: var(--muted); }
+.statgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat { background: var(--surface-2); border-radius: var(--r-md); padding: 12px; display: grid; gap: 2px; }
+.stat b { font: 800 1.35rem/1.1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.74rem; color: var(--muted); }
+.pb { color: var(--accent-ink); font-weight: 700; }
+
+/* history */
+.hgroup { display: grid; gap: 8px; }
+.gtitle { font: 600 0.74rem var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 0 6px; }
+.hrow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border-radius: var(--r-md); border: 0; width: 100%; text-align: left; cursor: pointer; box-shadow: var(--shadow); }
+.dbadge { width: 46px; height: 50px; border-radius: 14px; background: var(--surface-2); display: grid; place-items: center; align-content: center; flex: none; }
+.dbadge small { font: 600 0.6rem var(--body); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dbadge b { font: 800 1.15rem/1 var(--display); letter-spacing: -0.02em; }
+.hrow .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hrow .txt b { font-weight: 700; }
+.hrow .txt span { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hrow .chev { color: var(--muted); }
+.cal { background: var(--surface); border-radius: var(--r-lg); padding: 14px 12px; display: grid; gap: 14px; box-shadow: var(--shadow); }
+.cal-head { display: flex; align-items: center; gap: 8px; }
+.cal-head .iconbtn { background: var(--surface-2); box-shadow: none; }
+.cal-title { flex: 1; text-align: center; display: grid; }
+.cal-title b { font-weight: 700; }
+.cal-title span { font-size: 0.74rem; color: var(--muted); }
+.mgrid { display: grid; grid-template-columns: 28px repeat(7, minmax(0, 1fr)); row-gap: 2px; align-items: center; }
+.mgrid .ch { font: 600 0.66rem var(--body); color: var(--muted); text-align: center; padding-bottom: 4px; }
+.mgrid .rw { font: 600 0.6rem/1.6 var(--mono); color: var(--muted); padding-left: 5px; border-left: 3px solid var(--c, transparent); white-space: nowrap; align-self: center; }
+.mday { height: 52px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; padding: 0; border-radius: 12px; min-width: 0; }
+.mday .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 0.92rem var(--body); font-variant-numeric: tabular-nums; }
+.mday.out .num { color: var(--muted); opacity: .5; }
+.mday.done .num { background: var(--good); color: var(--surface); opacity: 1; }
+.mday.part .num { box-shadow: inset 0 0 0 2px var(--good); }
+.mday.today .num { box-shadow: inset 0 0 0 2px var(--ink); }
+.mday.today.done .num { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--surface); }
+.mday .dots { display: flex; gap: 3px; height: 5px; }
+.mday .dots i { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.mday .dots i.miss { background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }
+.mday .dots i.vb { background: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 0.72rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend i.k-done { background: var(--good); }
+.legend i.k-part { box-shadow: inset 0 0 0 2px var(--good); }
+.legend i.k-plan { width: 6px; height: 6px; margin: 2px; background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.legend i.k-vb { width: 6px; height: 6px; margin: 2px; background: var(--accent); }
+
+/* progress */
+.card { background: var(--surface); border-radius: var(--r-lg); padding: 18px; display: grid; gap: 12px; min-width: 0; box-shadow: var(--shadow); }
+.big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.big strong { font: 800 3.3rem/1 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.big .imp { font: 700 1.5rem var(--display); letter-spacing: -0.02em; color: var(--accent-ink); }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows li:last-child { padding-bottom: 0; }
+.rows .r { font: 500 0.8rem var(--mono); white-space: nowrap; }
+.ok { color: var(--good); }
+.short { color: var(--accent-ink); }
+.chart { width: 100%; height: auto; display: block; }
+.bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.bar { display: grid; gap: 5px; justify-items: center; }
+.bar .col { width: 100%; max-width: 28px; height: 84px; border-radius: 8px; background: var(--surface-2); position: relative; overflow: hidden; }
+.bar .col i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); border-radius: 8px; }
+.bar.full .col i { background: var(--good); }
+.bar span { font: 500 0.62rem var(--mono); color: var(--muted); }
+.bar.now span { color: var(--ink); font-weight: 700; }
+
+/* settings */
+.sgroup { display: grid; gap: 8px; }
+.sg-card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); overflow: hidden; }
+.sg-foot { font-size: 0.78rem; color: var(--muted); padding: 0 6px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; min-height: 58px; position: relative; width: 100%; }
+.set-row + .set-row::before, .set-block + .set-row::before, .set-row + .set-block::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--line); }
+.set-block { padding: 14px 16px; display: grid; gap: 10px; position: relative; }
+.lbl { display: grid; gap: 2px; min-width: 0; }
+.lbl b { font-weight: 600; font-size: 0.95rem; }
+.lbl span { font-size: 0.8rem; color: var(--muted); }
+.val { width: 92px; height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); color: var(--ink); font: 600 16px var(--mono); text-align: right; padding: 0 10px; flex: none; }
+input[type="time"].val { width: 112px; text-align: center; }
+button.set-row { border: 0; background: transparent; text-align: left; cursor: pointer; }
+.set-row .right { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.9rem; flex: none; }
+.switch { width: 52px; height: 32px; border-radius: 99px; border: 0; background: var(--surface-2); position: relative; cursor: pointer; flex: none; padding: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.switch[aria-checked="true"] { background: var(--good); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.days7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.days7 button { height: 40px; border-radius: 99px; border: 0; background: var(--surface-2); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+.days7 button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.stepper { display: flex; align-items: center; gap: 8px; flex: none; }
+.stepper .iconbtn { background: var(--surface-2); box-shadow: none; }
+.stepper b { font: 700 1rem var(--mono); min-width: 5.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.src { font-size: 0.78rem; color: var(--muted); }
+.src a { color: var(--accent-ink); }
+
+/* in-app reminder */
+.toast { position: fixed; z-index: 6; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.toast-in { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 18px; border-radius: 22px;
+  background: var(--ink); color: var(--bg); box-shadow: 0 12px 32px rgba(0, 0, 0, .25); pointer-events: auto; }
+.toast-in p { flex: 1; min-width: 0; font-size: 0.88rem; }
+.toast-in p b { display: block; font-size: 0.95rem; }
+.toast-go { height: 38px; padding: 0 16px; border-radius: 99px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+.toast-x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: inherit; cursor: pointer; opacity: .7; display: grid; place-items: center; }
+
+/* hold timer */
+.timer { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.timer-in { width: 100%; max-width: 420px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.timer-in .lbl2 { font: 600 0.74rem var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.timer-in h2 { font-size: 1.8rem; }
+.ring { position: relative; width: min(74vw, 300px); aspect-ratio: 1; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .trk { stroke: var(--surface-2); }
+.ring .arc { stroke: var(--accent); transition: stroke-dashoffset .2s linear; }
+.ring.ready .arc { stroke: var(--muted); }
+.ring.donec .arc { stroke: var(--good); }
+.ring strong { font: 800 clamp(4.5rem, 24vw, 7rem)/1 var(--display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.ring .ph { position: absolute; bottom: 22%; font: 600 0.76rem var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.ring.donec .ph { color: var(--good); }
+.tm-btns { display: flex; gap: 10px; width: 100%; }
+.tm-btns button { flex: 1; height: 56px; border-radius: 99px; border: 0; background: var(--surface-2); font-weight: 600; font-size: 1rem; cursor: pointer; }
+.tm-btns .primary { background: var(--ink); color: var(--bg); }
+
+/* floating tab bar */
+.tabbar { position: fixed; z-index: 5; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; }
+.tabs { pointer-events: auto; max-width: 420px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 6px; border-radius: 99px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 10px 30px rgba(12, 12, 14, .14), 0 0 0 1px var(--line); }
+.tabs button { height: 52px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font: 600 0.68rem var(--body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; }
+.tabs button svg { width: 21px; height: 21px; }
+.tabs button[aria-current="page"] { background: var(--ink); color: var(--bg); }
+
+.wo-open .tabbar, .wo-open .toast { display: none; }
+/* Android: the keyboard lifts fixed bars over the field being typed in, so hide them while typing */
+.typing .tabbar, .typing .toast, .typing .restbar { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wd, .chip, .tabs button, .days7 button, .seg button, .chk, .srow { transition: background-color .15s ease, color .15s ease; }
+  .switch::after { transition: transform .18s ease; }
+  .progress i, .rest-track i { transition: width .3s linear; }
+  .toast-in { animation: rise .25s ease-out; }
+  .sheet { animation: rise .28s cubic-bezier(.2, .8, .2, 1); }
+  .workout { animation: rise .25s ease-out; }
+  @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+  .timer.flash, .rest-in.flash { animation: flash .7s ease-out; }
+  @keyframes flash { from { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); } }
+}
+@media (prefers-reduced-motion: reduce) { .ring .arc { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <p class="status" id="status" hidden></p>
+  <section class="view" id="view-today" aria-label="Today"></section>
+  <section class="view" id="view-history" aria-label="History" hidden></section>
+  <section class="view" id="view-progress" aria-label="Progress" hidden></section>
+  <section class="view" id="view-settings" aria-label="Settings" hidden></section>
+</div>
+
+<div class="workout" id="workout" hidden role="dialog" aria-modal="true" aria-label="Workout"></div>
+
+<div class="restbar" id="restbar" hidden>
+  <div class="rest-in" id="restIn" role="status">
+    <div class="rest-row">
+      <span class="rest-time" id="restTime">1:30</span>
+      <span class="rest-next" id="restNext">Rest</span>
+      <button type="button" class="rest-btn" id="restMinus" aria-label="15 seconds less">−15</button>
+      <button type="button" class="rest-btn" id="restPlus" aria-label="15 seconds more">+15</button>
+      <button type="button" class="rest-btn skip" id="restSkip">Skip</button>
+    </div>
+    <div class="rest-track"><i id="restFill"></i></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle"></h2><button type="button" class="iconbtn" id="sheetClose" aria-label="Close"></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-actions" id="sheetActions"></div>
+  </div>
+</div>
+
+<div class="timer" id="timer" hidden role="dialog" aria-modal="true" aria-labelledby="tmName">
+  <div class="timer-in">
+    <p class="lbl2" id="tmSet"></p>
+    <h2 id="tmName"></h2>
+    <div class="ring" id="tmRing">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="trk" cx="60" cy="60" r="54" fill="none" stroke-width="7"/>
+        <circle class="arc" id="tmArc" cx="60" cy="60" r="54" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29"/>
+      </svg>
+      <strong id="tmNum">0</strong>
+      <span class="ph" id="tmPhase"></span>
+    </div>
+    <div class="tm-btns">
+      <button type="button" id="tmStop">Stop</button>
+      <button type="button" id="tmPause" class="primary">Pause</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden>
+  <div class="toast-in" role="status">
+    <p id="toastMsg"></p>
+    <button type="button" class="toast-go" id="toastGo">Start</button>
+    <button type="button" class="toast-x" id="toastX" aria-label="Dismiss reminder"></button>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabs">
+    <button type="button" data-view="today" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Today</button>
+    <button type="button" data-view="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>History</button>
+    <button type="button" data-view="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16M5 15l4.5-4.5 3.5 3.5L19 7.5"/><path d="M15 7.5h4v4"/></svg>Progress</button>
+    <button type="button" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  // =============== program ===============
+  var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  var BLOCKS = ["Base", "Strength-Power", "Speed & Peak"];
+  var WARM = "Bike 3 min, leg swings, ankle rocks, 2×15 pogos, A-skips, then 3 build-up approach jumps at 70–90%.";
+  // log: how each set is recorded. kgreps = weight × reps, reps, time (seconds), touch (height cm), done (tick only).
+  var SESSIONS = {
+    gymA: { title: "Gym A", sub: "Max jumps + heavy strength", where: "Gym", time: "60–70 min", items: [
+      { k: "warm", log: "done", rest: 0, n: "Warm-up", d: "10 min", note: WARM },
+      { k: "approach", log: "touch", rest: 75, n: "Max approach jumps", d: ["6 jumps", "8 jumps", "8–10 jumps"], dl: "4 jumps", note: [
+        "Touch a target every rep and log the height. Stop if two in a row fall clearly short of your best.",
+        "Same rules. Push approach speed a little each week while jumps stay high.",
+        "Full speed. Alternate spike and dunk approaches. Dunk a volleyball, then move up the ball ladder." ] },
+      { k: "power", log: ["done", "kgreps", "done"], rest: 120, n: ["Box jump", "Trap bar jump", "Depth jump"], d: ["4×3", "4×3 @ 20–30% max", "4×3 from 30–45 cm"], note: [
+        "Box around hip height. Land soft and tall, step down.",
+        "Jump as high as you can, reset each rep. Dumbbells work if there's no trap bar.",
+        "Step off, rebound straight up as fast and high as you can." ] },
+      { k: "squat", log: "kgreps", rest: 180, n: "Back squat", d: ["3×6 @ RPE 7", "4×4 @ RPE 8", "3×3 @ RPE 8"], note: [
+        "2–3 min rest. Trap bar deadlift is a fine swap.", "Add 2.5–5 kg a week while reps move fast.", "Every rep fast. Cut a set if bar speed drops." ] },
+      { k: "rdl", log: "kgreps", rest: 120, n: "Romanian deadlift", d: ["3×8", "3×6", "3×5"], note: "Hinge to mid-shin, bar close." },
+      { k: "calf", log: "kgreps", rest: 90, n: "Standing calf raise", d: ["3×10, 2 s pause", "4×8 heavy", "3×6 heavy, fast up"], note: "Machine or Smith. Full stretch at the bottom." },
+      { k: "core", log: "reps", rest: 60, n: ["Pallof press", "Ab wheel", "Ab wheel"], d: ["3×10 / side", "3×8", "3×8"], note: "" }
+    ] },
+    gymB: { title: "Gym B", sub: "Speed, elastic + single leg", where: "Gym", time: "50–60 min", items: [
+      { k: "warm", log: "done", rest: 0, n: "Warm-up", d: "10 min", note: "As Gym A, plus 2 build-up runs over 20 m." },
+      { k: "sprint", log: "done", rest: 120, n: "Sprints", d: ["4×10 m", "5×15 m", "4×20 m flying"], note: "Full rest between runs. Sled push 4×15 m if there's no space." },
+      { k: "reactive", log: "done", rest: 90, n: ["Pogos + snap-downs", "Hurdle hops", "Single-leg bounds + hurdle hops"], d: ["3×10 + 3×3", "4×5", "3×4 / leg + 3×5"], note: [
+        "Stiff ankles, bounce off the balls of the feet. Snap-downs: drop fast and freeze.",
+        "Low hurdles, 30–50 cm. Minimal ground time.",
+        "Bounds for distance, stick each landing. Skip bounds in a three-practice week." ] },
+      { k: "block", log: "touch", rest: 60, n: ["Standing block jump", "Block jump with shuffle", "Block jump with crossover"], d: ["3×3", "3×3 / side", "3×3 / side"], note: "Two-foot take-off, hands up at the net line. Log your best reach each set." },
+      { k: "split", log: "kgreps", rest: 120, n: "Rear-foot-elevated split squat", d: ["3×8 / leg", "4×6 / leg", "3×4 / leg"], note: "Front knee travels over the toes. Control down, drive up." },
+      { k: "nordic", log: "reps", rest: 90, n: "Nordic curl", d: ["3×4 assisted", "3×5", "2×5"], note: "Lower as slowly as you can." },
+      { k: "spanish", log: "time", rest: 60, n: "Spanish squat hold", d: ["4×45 s", "4×45 s, deeper", "5×30 s + dumbbell"], note: "Band behind the knees, sit back to 70–90° knee bend. Builds and calms the patellar tendon." },
+      { k: "tib", log: "reps", rest: 45, n: "Tib raises", d: "2×20", note: "Back on a wall, heels forward, lift the toes." }
+    ] },
+    homeA: { title: "Home A", sub: "Tendon + feet", where: "Home", time: "15 min", items: [
+      { k: "wall", log: "time", rest: 60, n: "Wall sit", d: ["4×45 s", "4×45 s + 20 kg", "3×45 s + 30–40 kg"], note: "Dumbbell at the chest. Often settles knee pain for a few hours, so it's a good pre-practice primer." },
+      { k: "slcalf", log: "kgreps", rest: 60, n: "Single-leg calf raise", d: ["3×12 / leg", "3×10 / leg + DB", "3×8 / leg + heavier DB"], note: "Off a step, 3 s down, full stretch." },
+      { k: "soleus", log: "time", rest: 45, n: "Bent-knee calf hold", d: ["3×30 s", "3×45 s", "3×45 s + DB"], note: "Knee bent about 45°, up on the toes." },
+      { k: "tib", log: "reps", rest: 45, n: "Tib raises", d: "2×20", note: "" },
+      { k: "cope", log: "time", rest: 30, n: "Copenhagen plank", d: ["2×20 s / side", "2×30 s / side", "2×30 s / side"], note: "Top leg on a chair or the parallettes." },
+      { k: "pogo", log: "done", rest: 45, n: "Low pogos", d: ["2×20", "3×20", "2×20 + 2×10 single-leg"], note: "Skip on volleyball days." }
+    ] },
+    homeB: { title: "Home B", sub: "Strength + upper body", where: "Home", time: "25 min", items: [
+      { k: "bss", log: "kgreps", rest: 90, n: "DB Bulgarian split squat", d: ["3×10 / leg", "3×8 / leg", "2×8 / leg"], note: "3 s down. Keep 2 reps in reserve so the gym stays fresh." },
+      { k: "slrdl", log: "kgreps", rest: 60, n: "Single-leg RDL", d: ["3×8 / leg", "3×8 / leg", "2×8 / leg"], note: "One dumbbell, opposite hand. Slow and balanced." },
+      { k: "pull", log: ["reps", "kgreps", "kgreps"], rest: 90, n: ["Pull-ups", "Weighted pull-ups", "Weighted pull-ups"], d: ["4 × (max − 2)", "4×5", "3×5"], note: "Dumbbell between the feet for weight." },
+      { k: "dips", log: "reps", rest: 75, n: "Parallette dips or deep push-ups", d: ["3×10", "3×8–12", "3×8–12"], note: "" },
+      { k: "legs", log: "reps", rest: 60, n: ["Hanging knee raises", "Hanging leg raises", "Toes-to-bar"], d: ["3×8", "3×8", "3×6"], note: "No swinging." },
+      { k: "lsit", log: "time", rest: 60, n: "L-sit", d: ["4×15 s tuck", "4×15 s", "4×10–20 s"], note: "On the parallettes. Push the floor away." }
+    ] }
+  };
+  var ORDER = ["gymA", "gymB", "homeA", "homeB"];
+  var TARGETS = [{ label: "Touch the rim", h: 305 }, { label: "Grab rim / dunk a volleyball", h: 315 }, { label: "Dunk a basketball", h: 320 }];
+  var PBS = [
+    { k: "approach", n: "Approach touch", f: "cm" }, { k: "block", n: "Block jump reach", f: "cm" },
+    { k: "squat", n: "Back squat", f: "kg" }, { k: "rdl", n: "Romanian deadlift", f: "kg" }, { k: "split", n: "Split squat", f: "kg" },
+    { k: "power", n: "Trap bar jump", f: "kg" }, { k: "calf", n: "Calf raise", f: "kg" }, { k: "bss", n: "DB split squat", f: "kg" }, { k: "pull", n: "Weighted pull-up", f: "kg" }
+  ];
+  var HEAD = { kgreps: ["KG", "REPS"], reps: ["REPS"], time: ["SEC", ""], touch: ["CM"], done: [] };
+  function pick(v, i) { return Array.isArray(v) ? v[i] : v; }
+
+  // =============== dates ===============
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseISO(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+  function dayDiff(a, b) { return Math.round((b - a) / 864e5); }
+  function fmt(d, o) { return d.toLocaleDateString(undefined, o); }
+  function todayISO() { return iso(new Date()); }
+  function dow(d) { return (d.getDay() + 6) % 7; }
+  function clock(ms) { var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ":" + pad(m) : String(m)) + ":" + pad(s % 60); }
+  function dur(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : null; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  // =============== state ===============
+  var hostTheme = document.documentElement.getAttribute("data-theme");
+  var DEFAULTS = { reach: null, vert: null, vbDays: [0, 2], start: null,
+    times: { gymA: "18:00", gymB: "11:00", homeA: "17:00", homeB: "18:30" },
+    remind: true, rest: true, sound: true, vibrate: true, unit: "kg", theme: "system" };
+  var S = {
+    settings: clone(DEFAULTS), logs: {}, db: null, downloads: null, readOnly: false, ready: false,
+    view: "today", selDate: todayISO(), extra: {}, addOpen: false, histMode: "list", histCycle: null,
+    wo: null, woPushed: false, rest: null, openNotes: {}
+  };
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var ICONS = {
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
+    right: '<path d="M9 6l6 6-6 6"/>', left: '<path d="M15 6l-6 6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  function icon(name) {
+    var s = el("span", "ico");
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>";
+    return s;
+  }
+  function btn(cls, text, onClick, label) {
+    var b = el("button", cls, text); b.type = "button";
+    if (label) b.setAttribute("aria-label", label);
+    if (onClick) b.addEventListener("click", onClick);
+    return b;
+  }
+
+  // =============== program weeks & cycles ===============
+  function startDate() { return parseISO(S.settings.start) || mondayOf(new Date()); }
+  function weekOf(date) { return Math.floor(dayDiff(startDate(), mondayOf(date)) / 7) + 1; }
+  function cw(wk) { return wk <= 0 ? wk : ((wk - 1) % 12) + 1; }
+  function cycleOf(wk) { return wk <= 0 ? 1 : Math.floor((wk - 1) / 12) + 1; }
+  function phaseOf(wk) { var w = cw(Math.max(1, wk)); return w <= 4 ? 0 : w <= 8 ? 1 : 2; }
+  function isDeload(wk) { var w = cw(wk); return w === 4 || w === 8 || w === 12; }
+  function shortLabel(wk) {
+    if (wk < 0) return "Starts in " + (-wk) + " wk";
+    if (wk === 0) return "Test week";
+    var w = cw(wk);
+    return "C" + cycleOf(wk) + " · Week " + w + " · " + (w === 12 ? "Taper" : isDeload(wk) ? "Deload" : BLOCKS[phaseOf(wk)]);
+  }
+  function weekNotes(wk) {
+    var w = cw(wk), c = cycleOf(wk), out = [];
+    if (wk < 0) out.push("The program hasn't started yet. Change your program week in Settings to start now.");
+    if (wk === 0) out.push("Test week: do the test day (Settings → Program guide → Test day) and try the sessions at easy effort.");
+    if (wk > 0 && (w === 4 || w === 8)) out.push("Deload week: half the sets at about 90% of your usual weight, 4 max jumps. Test at the end of the week.");
+    if (wk > 0 && w === 12) out.push("Taper week: deload volume, then test at the end of the week and go for the dunk. Cycle " + (c + 1) + " starts next week.");
+    if (wk > 0 && w === 1 && c > 1) out.push("Cycle " + c + " starts. Last week's test is your new baseline; begin lifts a little heavier than week 1 of last cycle.");
+    return out;
+  }
+
+  // =============== week planner ===============
+  function has(a, d) { return a.indexOf(d) !== -1; }
+  function gapNext(d, vb) { for (var k = 1; k <= 7; k++) { if (has(vb, (d + k) % 7)) return k; } return 7; }
+  function cdist(a, b) { var x = Math.abs(a - b); return Math.min(x, 7 - x); }
+  function maxRun(hard) {
+    if (hard.length >= 7) return 7;
+    var best = 0;
+    for (var i = 0; i < 7; i++) {
+      if (!has(hard, i) || has(hard, (i + 6) % 7)) continue;
+      var n = 0; while (has(hard, (i + n) % 7)) n++;
+      if (n > best) best = n;
+    }
+    return best;
+  }
+  function planWeek(vb) {
+    var free = [0, 1, 2, 3, 4, 5, 6].filter(function (d) { return !has(vb, d); });
+    if (!free.length) return { a: null, b: null, h: null };
+    var best = null, opts = free.concat([null]);
+    free.forEach(function (a) {
+      opts.forEach(function (b) {
+        if (b === a) return;
+        opts.forEach(function (h) {
+          if (h !== null && (h === a || h === b)) return;
+          var hard = vb.concat([a]); if (b !== null) hard.push(b);
+          var r = maxRun(hard), s = -2 * r * r + 2 * Math.min(gapNext(a, vb), 3);
+          if (b === null) s -= 8;
+          else { var d = cdist(a, b); s += d < 2 ? -10 : 1.5 * Math.min(d, 3); s += Math.min(gapNext(b, vb), 2); }
+          if (h === null) s -= 6;
+          else {
+            if ((h + 1) % 7 === a) s -= 10;
+            if (b !== null && (h + 1) % 7 === b) s -= 1;
+            if (has(vb, (h + 1) % 7)) s -= 0.5;
+          }
+          if (!best || s > best.s) best = { s: s, a: a, b: b, h: h };
+        });
+      });
+    });
+    return best;
+  }
+  var planCache = { key: null, val: null };
+  function weekPlan() {
+    var vb = S.settings.vbDays.slice().sort(function (x, y) { return x - y; }), key = vb.join(",");
+    if (planCache.key === key) return planCache.val;
+    var p = planWeek(vb), heavy = vb.length >= 3, homeA = vb.slice();
+    for (var d0 = 0; d0 < 7 && homeA.length < 2; d0++) {
+      if (!has(homeA, d0) && d0 !== p.a && d0 !== p.b && d0 !== p.h) homeA.push(d0);
+    }
+    var days = DAYS.map(function (_, d) {
+      var it = [];
+      if (has(vb, d)) { it.push({ k: "homeA", sub: "Before practice" }); it.push({ k: "vb" }); }
+      if (d === p.a) it.push({ k: "gymA", sub: heavy ? "4–6 jumps only" : "" });
+      if (d === p.b) it.push({ k: "gymB", sub: heavy ? "Skip bounds" : "" });
+      if (d === p.h) it.push({ k: "homeB", sub: heavy ? "Upper + core only" : "" });
+      if (!has(vb, d) && has(homeA, d)) it.push({ k: "homeA", sub: "" });
+      return it;
+    });
+    planCache = { key: key, val: { days: days, vb: vb, p: p, heavy: heavy } };
+    return planCache.val;
+  }
+  function dayPlan(date) {
+    var ds = iso(date), items = weekPlan().days[dow(date)], vb = false, keys = [], subs = {};
+    items.forEach(function (x) { if (x.k === "vb") vb = true; else if (keys.indexOf(x.k) === -1) { keys.push(x.k); subs[x.k] = x.sub; } });
+    var planned = keys.slice();
+    Object.keys(S.logs).forEach(function (id) {
+      var l = S.logs[id];
+      if (l && l.date === ds && SESSIONS[l.session] && keys.indexOf(l.session) === -1 && (l.finishedAt || anyDone(l))) keys.push(l.session);
+    });
+    (S.extra[ds] || []).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    return { vb: vb, keys: keys, planned: planned, subs: subs };
+  }
+
+  // =============== exercises & sets ===============
+  function ctx(wk) { return { ph: phaseOf(wk), dl: wk > 0 && isDeload(wk) }; }
+  function logType(it, ph) { return pick(it.log, ph); }
+  function itemName(it, ph) { return pick(it.n, ph); }
+  function itemDose(it, c) { return it.k === "approach" && c.dl ? it.dl : pick(it.d, c.ph); }
+  function setCount(it, c) {
+    var d = itemDose(it, c), m = /^(\d+)(?:–\d+)?\s*jumps/.exec(d);
+    if (m) return +m[1];
+    m = /^(\d+)\s*×/.exec(d);
+    var n = m ? +m[1] : 1;
+    return c.dl && it.k !== "approach" ? Math.max(1, Math.ceil(n / 2)) : n;
+  }
+  function target(it, ph) {
+    var d = pick(it.d, ph), m = /×\s*(\d+)(?:–(\d+))?\s*(s|m)?\b/.exec(d);
+    if (!m) return {};
+    if (m[3] === "s") return { secs: +(m[2] || m[1]), sides: /\/\s*side/.test(d) };
+    if (m[3] === "m") return { dist: m[1] + " m" };
+    return { reps: +m[1] };
+  }
+  function logId(ds, k) { return ds + "_" + k; }
+  function anyDone(l) {
+    if (!l || !l.ex) return false;
+    return Object.keys(l.ex).some(function (k) { var e = l.ex[k]; return e && Array.isArray(e.sets) && e.sets.some(function (s) { return s && s.done; }); });
+  }
+  function normLog(body) {
+    var l = clone(body);
+    if (!l.ex || typeof l.ex !== "object") l.ex = {};
+    Object.keys(l.ex).forEach(function (k) {
+      var e = l.ex[k];
+      if (!e || typeof e !== "object") { l.ex[k] = { sets: [] }; return; }
+      if (Array.isArray(e.sets)) {
+        l.ex[k] = { sets: e.sets.filter(function (s) { return s && typeof s === "object"; }).map(function (s) {
+          return { done: !!s.done, kg: s.kg == null ? "" : String(s.kg), reps: s.reps == null ? "" : String(s.reps), secs: s.secs == null ? "" : String(s.secs), cm: s.cm == null ? "" : String(s.cm) };
+        }) };
+      } else {
+        var old = Array.isArray(e.s) ? e.s : [], sets = [];
+        for (var i = 0; i < old.length; i++) sets.push({ done: !!old[i], kg: e.kg ? String(e.kg) : "", reps: "", secs: "", cm: i === 0 && e.cm ? String(e.cm) : "" });
+        l.ex[k] = { sets: sets };
+      }
+    });
+    return l;
+  }
+  function ensureLog(ds, k, wk) {
+    var id = logId(ds, k);
+    if (!S.logs[id]) S.logs[id] = { date: ds, session: k, week: wk, ex: {}, notes: "" };
+    S.logs[id].week = wk;
+    return S.logs[id];
+  }
+  function getSet(id, ek, i) { var l = S.logs[id], e = l && l.ex && l.ex[ek]; return e && e.sets ? e.sets[i] : undefined; }
+  function setFor(ds, k, wk, ek, i) {
+    var l = ensureLog(ds, k, wk);
+    if (!l.ex[ek]) l.ex[ek] = { sets: [] };
+    while (l.ex[ek].sets.length <= i) l.ex[ek].sets.push({ done: false, kg: "", reps: "", secs: "", cm: "" });
+    return l.ex[ek].sets[i];
+  }
+  function rowCount(log, it, c) {
+    var e = log && log.ex && log.ex[it.k];
+    return Math.max(setCount(it, c), e && e.sets ? e.sets.length : 0);
+  }
+  function totals(log, k, wk) {
+    var c = ctx(wk), tot = 0, done = 0;
+    SESSIONS[k].items.forEach(function (it) {
+      var n = rowCount(log, it, c); tot += n;
+      var e = log && log.ex && log.ex[it.k];
+      if (e && e.sets) e.sets.forEach(function (s, i) { if (i < n && s && s.done) done++; });
+    });
+    return { tot: tot, done: done };
+  }
+  function sessionState(log, k, wk) {
+    var t = totals(log, k, wk);
+    if (log && log.finishedAt) return "done";
+    if (t.tot > 0 && t.done >= t.tot) return "done";
+    return t.done > 0 ? "part" : "new";
+  }
+  function dayStatus(date) {
+    var p = dayPlan(date), ds = iso(date), wk = weekOf(date), states = p.keys.map(function (k) { return sessionState(S.logs[logId(ds, k)], k, wk); });
+    if (!states.length) return p.vb ? "vbonly" : "rest";
+    if (states.every(function (s) { return s === "done"; })) return "done";
+    if (states.some(function (s) { return s !== "new"; })) return "part";
+    return "plan";
+  }
+  function prevSets(ds, ek) {
+    var best = null;
+    Object.keys(S.logs).forEach(function (id) {
+      var l = S.logs[id];
+      if (!l || typeof l.date !== "string" || !(l.date < ds)) return;
+      var e = l.ex && l.ex[ek];
+      if (!e || !e.sets || !e.sets.some(function (s) { return s.done; })) return;
+      if (!best || l.date > best.date) best = { date: l.date, sets: e.sets };
+    });
+    return best;
+  }
+  function lastCycleBest(ds, ek, f) {
+    var d = parseISO(ds); if (!d) return null;
+    var m0 = mondayOf(addDays(d, -84)), from = iso(m0), to = iso(addDays(m0, 6)), best = null;
+    Object.keys(S.logs).forEach(function (id) {
+      var l = S.logs[id];
+      if (!l || typeof l.date !== "string" || l.date < from || l.date > to) return;
+      var e = l.ex && l.ex[ek];
+      (e && e.sets || []).forEach(function (s) { var v = s.done ? num(s[f]) : null; if (v != null && (best == null || v > best)) best = v; });
+    });
+    return best;
+  }
+
+  // units
+  function kgOut(v) { var n = num(v); if (n == null) return ""; return S.settings.unit === "lb" ? String(Math.round(n * 2.20462 * 2) / 2) : String(Math.round(n * 100) / 100); }
+  function kgIn(s) { var n = num(s); if (n == null) return ""; return S.settings.unit === "lb" ? String(Math.round(n / 2.20462 * 100) / 100) : String(n); }
+  function unit() { return S.settings.unit === "lb" ? "lb" : "kg"; }
+  function prevText(type, s) {
+    if (!s || !s.done) return "—";
+    if (type === "kgreps") return (s.kg ? kgOut(s.kg) : "–") + " × " + (s.reps || "–");
+    if (type === "reps") return s.reps ? s.reps + " reps" : "✓";
+    if (type === "time") return s.secs ? s.secs + " s" : "✓";
+    if (type === "touch") return s.cm ? s.cm + " cm" : "✓";
+    return "✓";
+  }
+  function ftin(cm) { var t = Math.round(cm / 2.54); return Math.floor(t / 12) + "′ " + (t % 12) + "″"; }
+  function inch(cm) { return (Math.round(cm / 2.54 * 2) / 2) + "″"; }
+
+  // =============== persistence ===============
+  var timers = {}, inflight = {}, again = {};
+  function setStatus(msg) { var s = $("status"); s.textContent = msg || ""; s.hidden = !msg; }
+  function writeErr(e) {
+    var code = e && e.code;
+    if (code === "invalid_argument" || code === "not_granted" || code === "revoked" || code === "capability_disabled") {
+      S.readOnly = true; setStatus("This view can't save. Open the app while signed in as its owner to log workouts.");
+    } else if (code === "quota_exceeded") setStatus("Your log is full. Delete old workouts to keep logging.");
+    else setStatus("Couldn't save the last change. It will retry on your next edit.");
+  }
+  function flush(id) {
+    delete timers[id];
+    if (!S.db || S.readOnly) return;
+    if (inflight[id]) { again[id] = true; return; }
+    var body = id === "__settings" ? S.settings : S.logs[id];
+    if (!body) return;
+    inflight[id] = true;
+    var ref = id === "__settings" ? S.db.doc("settings/main") : S.db.collection("logs").doc(id);
+    ref.set(clone(body)).then(function () { if (!S.readOnly) setStatus(""); }, function (e) {
+      if (e && e.code === "unavailable" && !again[id]) again[id] = true; else writeErr(e);
+    }).then(function () {
+      inflight[id] = false;
+      if (again[id]) { again[id] = false; setTimeout(function () { flush(id); }, 400 + Math.random() * 600); }
+    });
+  }
+  function scheduleSave(id) { clearTimeout(timers[id]); timers[id] = setTimeout(function () { flush(id); }, 600); }
+  function busy(id) { return !!timers[id] || !!inflight[id]; }
+  function touchLog(id) {
+    if (!S.logs[id]) return;
+    S.logs[id].updated = Date.now();
+    if (!S.db) { setStatus("Saving is off in this view, so workouts last only until you close the app."); return; }
+    if (!S.readOnly) scheduleSave(id);
+  }
+  function saveSettings() {
+    planCache.key = null;
+    if (!S.db) { setStatus("Saving is off in this view, so settings last only until you close the app."); return; }
+    if (!S.readOnly) scheduleSave("__settings");
+  }
+  function stable(v) {
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + stable(v[k]); }).join(",") + "}";
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function applyTheme() {
+    var t = S.settings.theme, r = document.documentElement;
+    if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+    else if (hostTheme) r.setAttribute("data-theme", hostTheme);
+    else r.removeAttribute("data-theme");
+    // Phone install: match the status bar to the chosen theme.
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    Array.prototype.forEach.call(metas, function (m) {
+      var dark = t === "dark" || (t !== "light" && m.getAttribute("data-scheme") === "dark");
+      m.setAttribute("content", dark ? "#000000" : "#F2F2F5");
+    });
+  }
+
+  // =============== sound & haptics ===============
+  var audio = null;
+  function beep(freq, len) {
+    if (!S.settings.sound) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audio) audio = new AC();
+      if (audio.state === "suspended") audio.resume();
+      var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime;
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t0); o.stop(t0 + len + 0.03);
+    } catch (e) {}
+  }
+  function buzz(p) { if (!S.settings.vibrate) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function flashEl(node) { node.classList.remove("flash"); void node.offsetWidth; node.classList.add("flash"); }
+
+  // =============== sheet ===============
+  function openSheet(title, body, actions) {
+    $("sheetTitle").textContent = title;
+    var b = $("sheetBody"); b.innerHTML = ""; b.appendChild(body);
+    var a = $("sheetActions"); a.innerHTML = "";
+    (actions || []).forEach(function (x) { a.appendChild(btn("cta" + (x.ghost ? " ghost" : ""), x.label, x.onClick)); });
+    a.hidden = !(actions && actions.length);
+    $("sheet").hidden = false;
+    $("sheetClose").focus();
+  }
+  function closeSheet() { $("sheet").hidden = true; }
+  $("sheetClose").appendChild(icon("close"));
+  $("sheetClose").addEventListener("click", closeSheet);
+  $("sheetBg").addEventListener("click", closeSheet);
+  function html(s) { var d = el("div", "sheet-body"); d.style.padding = "0"; d.innerHTML = s; return d; }
+
+  // =============== TODAY ===============
+  function navLimits() { return { min: iso(addDays(startDate(), -7)), max: iso(addDays(new Date(), 730)) }; }
+  function shiftDay(days) {
+    var d = addDays(parseISO(S.selDate), days), L = navLimits(), v = iso(d);
+    if (v < L.min) v = L.min < todayISO() ? L.min : todayISO();
+    if (v > L.max) v = L.max;
+    S.selDate = v; S.addOpen = false; renderToday();
+  }
+  function dayTitle(d) {
+    var diff = dayDiff(parseISO(todayISO()), d);
+    return diff === 0 ? "Today" : diff === 1 ? "Tomorrow" : diff === -1 ? "Yesterday" : fmt(d, { weekday: "long" });
+  }
+  function renderToday() {
+    var box = $("view-today"); box.innerHTML = "";
+    var sel = parseISO(S.selDate) || new Date(), ds = iso(sel), wk = weekOf(sel), tdy = todayISO();
+
+    var head = el("header", "hello");
+    var top = el("div", "hello-top");
+    top.appendChild(el("p", "eyebrow", fmt(sel, { weekday: "long", day: "numeric", month: "long" })));
+    var nav = el("div", "mini-nav");
+    var L = navLimits();
+    var prev = btn("iconbtn", null, function () { shiftDay(-7); }, "Previous week"); prev.appendChild(icon("left"));
+    prev.disabled = iso(addDays(sel, -7)) < L.min && ds <= tdy;
+    var tb = btn("pillbtn" + (ds === tdy ? " here" : ""), "Today", function () { S.selDate = todayISO(); S.addOpen = false; renderToday(); });
+    var next = btn("iconbtn", null, function () { shiftDay(7); }, "Next week"); next.appendChild(icon("right"));
+    nav.appendChild(prev); nav.appendChild(tb); nav.appendChild(next);
+    top.appendChild(nav);
+    head.appendChild(top);
+    var row = el("div", "hello-row");
+    row.appendChild(el("h1", null, dayTitle(sel)));
+    row.appendChild(el("span", "metachip", shortLabel(wk)));
+    head.appendChild(row);
+    box.appendChild(head);
+
+    // week strip
+    var strip = el("div", "weekrow"); strip.setAttribute("role", "group"); strip.setAttribute("aria-label", "Pick a day");
+    var mon = mondayOf(sel);
+    for (var d = 0; d < 7; d++) {
+      (function (date) {
+        var b = btn("wd" + (iso(date) === tdy ? " today" : ""), null, function () { S.selDate = iso(date); S.addOpen = false; renderToday(); });
+        b.setAttribute("aria-pressed", String(iso(date) === ds));
+        b.setAttribute("aria-label", fmt(date, { weekday: "long", day: "numeric", month: "long" }));
+        b.appendChild(el("span", "dn", DAYS[dow(date)].charAt(0)));
+        b.appendChild(el("span", "dd", String(date.getDate())));
+        b.appendChild(el("span", "dot " + dayStatus(date)));
+        strip.appendChild(b);
+      })(addDays(mon, d));
+    }
+    box.appendChild(strip);
+
+    weekNotes(wk).forEach(function (n) { box.appendChild(el("p", "note", n)); });
+
+    var stack = el("div", "stack");
+    var p = dayPlan(sel);
+    p.keys.forEach(function (k, i) { stack.appendChild(sessionCard(ds, k, wk, i === 0, p.subs[k], p.planned.indexOf(k) === -1)); });
+    if (p.vb) {
+      var vbc = el("article", "scard vb");
+      var kk = el("div", "kicker"); kk.appendChild(el("span", null, "Volleyball")); vbc.appendChild(kk);
+      vbc.appendChild(el("h2", null, "Practice"));
+      vbc.appendChild(el("p", null, p.keys.indexOf("homeA") !== -1 ? "Do Home A before you go: it primes your knees and calves. No pogos today; practice is your jumping." : "Practice is your jumping today. Keep the gym light."));
+      stack.appendChild(vbc);
+    }
+    if (!p.keys.length && !p.vb) {
+      var rc = el("div", "empty");
+      rc.appendChild(el("b", null, "Rest day"));
+      rc.appendChild(el("span", null, "Walk, stretch, sleep. Recovery is when you get springier."));
+      stack.appendChild(rc);
+    }
+    box.appendChild(stack);
+
+    // add session
+    var others = ORDER.filter(function (k) { return p.keys.indexOf(k) === -1; });
+    if (others.length) {
+      var chips = el("div", "chips");
+      var add = btn("chip add", S.addOpen ? "Cancel" : "+ Add a session", function () { S.addOpen = !S.addOpen; renderToday(); });
+      add.setAttribute("aria-expanded", String(S.addOpen));
+      chips.appendChild(add);
+      if (S.addOpen) others.forEach(function (k) {
+        var c = btn("chip", SESSIONS[k].title, function () {
+          S.extra[ds] = (S.extra[ds] || []).concat([k]); S.addOpen = false; renderToday();
+        });
+        c.appendChild(el("small", null, SESSIONS[k].time));
+        chips.appendChild(c);
+      });
+      box.appendChild(chips);
+    }
+
+    box.appendChild(weekCard(mon));
+  }
+
+  function sessionCard(ds, k, wk, hero, sub, extra) {
+    var sess = SESSIONS[k], c = ctx(wk), id = logId(ds, k), log = S.logs[id], st = sessionState(log, k, wk), t = totals(log, k, wk);
+    var card = el("article", "scard" + (hero ? " hero" : ""));
+    var kick = el("div", "kicker");
+    kick.appendChild(el("span", null, sess.where + " · " + sess.time));
+    if (sub) kick.appendChild(el("span", "badge", sub));
+    else if (extra) kick.appendChild(el("span", "badge", "Extra"));
+    else if (c.dl) kick.appendChild(el("span", "badge", "Deload"));
+    card.appendChild(kick);
+    card.appendChild(el("h2", null, sess.title));
+    card.appendChild(el("p", "sub", sess.sub));
+    card.appendChild(el("p", "preview", sess.items.filter(function (it) { return it.k !== "warm"; }).map(function (it) { return itemName(it, c.ph); }).join(" · ")));
+    if (st !== "new") {
+      var pr = el("div", "progress" + (st === "done" ? " full" : "")); var bi = el("i"); bi.style.width = (t.tot ? Math.round(t.done / t.tot * 100) : 0) + "%"; pr.appendChild(bi);
+      card.appendChild(pr);
+      var row = el("div", "prog-row");
+      row.appendChild(el("span", null, t.done + " of " + t.tot + " sets"));
+      if (log && log.finishedAt && log.startedAt) row.appendChild(el("span", null, dur(log.finishedAt - log.startedAt)));
+      card.appendChild(row);
+    }
+    var label = st === "done" ? "View workout" : st === "part" ? "Continue workout" : ds > todayISO() ? "Start early" : "Start workout";
+    var cta = btn("cta" + (st === "done" ? " ghost" : ""), null, function () { openWorkout(ds, k); });
+    if (st !== "done") cta.appendChild(icon("play"));
+    cta.appendChild(document.createTextNode(label));
+    card.appendChild(cta);
+    return card;
+  }
+
+  function weekCard(mon) {
+    var card = el("section", "scard weekcard");
+    var kick = el("div", "kicker"); kick.appendChild(el("span", null, "This week")); card.appendChild(kick);
+    var list = el("ul", "wkrows"), done = 0, total = 0;
+    for (var d = 0; d < 7; d++) {
+      var date = addDays(mon, d), ds = iso(date), wk = weekOf(date), p = dayPlan(date);
+      p.keys.forEach(function (k) {
+        var st = sessionState(S.logs[logId(ds, k)], k, wk);
+        total++; if (st === "done") done++;
+        var li = el("li");
+        var b = btn(null, null, (function (dsx) { return function () { S.selDate = dsx; S.addOpen = false; renderToday(); window.scrollTo(0, 0); }; })(ds));
+        b.appendChild(el("span", "d", DAYS[d]));
+        var t = el("span", null, SESSIONS[k].title + " · " + SESSIONS[k].sub);
+        b.appendChild(t);
+        b.appendChild(el("span", "st " + (st === "new" ? "" : st), st === "done" ? "Done" : st === "part" ? "Started" : ds < todayISO() ? "Missed" : "To do"));
+        li.appendChild(b); list.appendChild(li);
+      });
+    }
+    var big = el("div", "big-stat");
+    big.appendChild(el("b", null, done + "/" + total));
+    big.appendChild(el("span", "muted", "sessions done"));
+    card.appendChild(big);
+    var pr = el("div", "progress" + (total && done >= total ? " full" : "")); var bi = el("i"); bi.style.width = (total ? Math.round(done / total * 100) : 0) + "%"; pr.appendChild(bi);
+    card.appendChild(pr);
+    card.appendChild(list);
+    return card;
+  }
+
+  // =============== WORKOUT MODE ===============
+  function openWorkout(ds, k) {
+    var date = parseISO(ds), wk = weekOf(date);
+    S.wo = { ds: ds, k: k, wk: wk, id: logId(ds, k) };
+    var l = ensureLog(ds, k, wk);
+    if (!l.startedAt && !l.finishedAt && ds === todayISO()) { l.startedAt = Date.now(); touchLog(S.wo.id); }
+    renderWorkout();
+    $("workout").hidden = false;
+    document.body.classList.add("wo-open");
+    $("workout").scrollTop = 0;
+    if (location.hash !== "#workout") { S.woPushed = true; location.hash = "workout"; }
+    paintRest(); checkDue();
+  }
+  function closeWorkoutUI() {
+    S.wo = null;
+    $("workout").hidden = true;
+    document.body.classList.remove("wo-open");
+    if (location.hash === "#workout") { try { history.replaceState(null, "", "#" + S.view); } catch (e) {} }
+    renderView(); paintRest(); checkDue();
+  }
+  function closeWorkout() {
+    if (S.woPushed && location.hash === "#workout") {
+      S.woPushed = false; history.back();
+      setTimeout(function () { if (S.wo) closeWorkoutUI(); }, 400);
+    } else closeWorkoutUI();
+  }
+  function renderWorkout() {
+    var w = S.wo, sess = SESSIONS[w.k], c = ctx(w.wk), box = $("workout");
+    box.innerHTML = "";
+    var head = el("header", "wo-head"), bar = el("div", "wo-bar");
+    var mn = btn("iconbtn", null, closeWorkout, "Minimise workout"); mn.appendChild(icon("down"));
+    bar.appendChild(mn);
+    var tt = el("div", "wo-title"); tt.appendChild(el("b", null, sess.title)); var ck = el("span", null, ""); ck.id = "woClock"; tt.appendChild(ck);
+    bar.appendChild(tt);
+    var log = S.logs[w.id];
+    bar.appendChild(btn("btn-sm", log && log.finishedAt ? "Done" : "Finish", finishWorkout));
+    head.appendChild(bar);
+    var pr = el("div", "progress"); pr.id = "woBar"; pr.appendChild(el("i")); head.appendChild(pr);
+    box.appendChild(head);
+
+    var body = el("div", "wo-body");
+    body.appendChild(el("p", "wo-sub", fmt(parseISO(w.ds), { weekday: "long", day: "numeric", month: "short" }) + " · " + sess.sub + " · " + shortLabel(w.wk)));
+    weekNotes(w.wk).forEach(function (n) { if (w.wk >= 0) body.appendChild(el("p", "note", n)); });
+    var p = dayPlan(parseISO(w.ds));
+    if (p.subs[w.k]) body.appendChild(el("p", "note", "Heavy volleyball week: " + p.subs[w.k].toLowerCase() + "."));
+    sess.items.forEach(function (it) { body.appendChild(exerciseCard(it)); });
+    var ta = el("textarea", "notes");
+    ta.id = "woNotes"; ta.placeholder = "Notes: knee pain 0–10, how the jumps felt…"; ta.setAttribute("aria-label", "Workout notes");
+    ta.value = (log && log.notes) || "";
+    ta.addEventListener("input", function () { var l = ensureLog(w.ds, w.k, w.wk); l.notes = ta.value; touchLog(w.id); });
+    body.appendChild(ta);
+    body.appendChild(btn("cta", log && log.finishedAt ? "Close" : "Finish workout", finishWorkout));
+    box.appendChild(body);
+    paintWoProgress(); tickClock();
+  }
+  function exerciseCard(it) {
+    var w = S.wo, c = ctx(w.wk), type = logType(it, c.ph), log = S.logs[w.id], rows = rowCount(log, it, c), tg = target(it, c.ph);
+    var card = el("article", "exc"); card.id = "exc-" + it.k;
+    var top = el("div", "exc-top");
+    var nm = btn("exc-name", itemName(it, c.ph));
+    top.appendChild(nm);
+    top.appendChild(el("span", "dose", (c.dl && it.k !== "approach" ? setCount(it, c) + " sets · " : "") + itemDose(it, c)));
+    card.appendChild(top);
+    var noteKey = w.k + ":" + it.k, note = el("p", "exc-note", pick(it.note, c.ph) || "No extra notes. Rest about " + (it.rest || 60) + " s between sets.");
+    note.hidden = !S.openNotes[noteKey];
+    nm.setAttribute("aria-expanded", String(!note.hidden));
+    nm.addEventListener("click", function () { note.hidden = !note.hidden; S.openNotes[noteKey] = !note.hidden; nm.setAttribute("aria-expanded", String(!note.hidden)); });
+    card.appendChild(note);
+    if (cycleOf(w.wk) > 1 && (type === "kgreps" || type === "touch")) {
+      var f = type === "touch" ? "cm" : "kg", lc = lastCycleBest(w.ds, it.k, f);
+      if (lc != null) card.appendChild(el("p", "lastc", "Same week last cycle: best " + (f === "kg" ? kgOut(lc) + " " + unit() : lc + " cm")));
+    }
+    var table = el("div", "sets t-" + type);
+    var hr = el("div", "srow shead");
+    hr.appendChild(el("span", null, "SET"));
+    hr.appendChild(el("span", null, type === "done" ? "TARGET" : "PREVIOUS"));
+    HEAD[type].forEach(function (h) { hr.appendChild(el("span", null, h === "KG" ? unit().toUpperCase() : h)); });
+    hr.appendChild(el("span", null, ""));
+    table.appendChild(hr);
+    var prev = prevSets(w.ds, it.k);
+    for (var i = 0; i < rows; i++) table.appendChild(setRow(it, type, i, prev ? prev.sets[i] : null, tg));
+    card.appendChild(table);
+    card.appendChild(btn("addset", "+ Add set", function () {
+      setFor(w.ds, w.k, w.wk, it.k, rows); touchLog(w.id); refreshCard(it); paintWoProgress();
+    }));
+    return card;
+  }
+  function refreshCard(it) { var old = $("exc-" + it.k); if (old) old.parentNode.replaceChild(exerciseCard(it), old); }
+  function setRow(it, type, i, prev, tg) {
+    var w = S.wo, c = ctx(w.wk), s = getSet(w.id, it.k, i), row = el("div", "srow" + (s && s.done ? " done" : ""));
+    var name = itemName(it, c.ph);
+    row.appendChild(el("span", "sn", String(i + 1)));
+    row.appendChild(el("span", "prev", type === "done" ? (prev && prev.done ? "✓ last time" : tg.dist || (tg.reps ? tg.reps + " reps" : itemDose(it, c))) : prevText(type, prev)));
+    function field(f, ph, mode, label) {
+      var x = el("input", "sin"); x.type = "text"; x.inputMode = mode; x.placeholder = ph || "";
+      x.setAttribute("aria-label", name + " set " + (i + 1) + " " + label);
+      var cur = s ? s[f] : "";
+      x.value = f === "kg" ? kgOut(cur) : (cur || "");
+      x.addEventListener("input", function () {
+        var t = setFor(w.ds, w.k, w.wk, it.k, i);
+        t[f] = f === "kg" ? kgIn(x.value) : x.value.trim();
+        touchLog(w.id);
+      });
+      row.appendChild(x);
+      return x;
+    }
+    if (type === "kgreps") {
+      field("kg", prev && prev.done && prev.kg ? kgOut(prev.kg) : "", "decimal", "weight in " + unit());
+      field("reps", prev && prev.done && prev.reps ? prev.reps : (tg.reps ? String(tg.reps) : ""), "numeric", "reps");
+    } else if (type === "reps") {
+      field("reps", prev && prev.done && prev.reps ? prev.reps : (tg.reps ? String(tg.reps) : ""), "numeric", "reps");
+    } else if (type === "time") {
+      field("secs", tg.secs ? String(tg.secs) : (prev && prev.secs) || "", "numeric", "seconds");
+      var pl = btn("play", null, function () {
+        var secs = num(row.querySelector("input.sin").value) || tg.secs || 30;
+        openTimer({ it: it, i: i, name: name, secs: secs, sides: !!tg.sides });
+      }, "Start the timer for set " + (i + 1));
+      pl.appendChild(icon("play"));
+      row.appendChild(pl);
+    } else if (type === "touch") {
+      field("cm", prev && prev.done && prev.cm ? prev.cm : "", "decimal", "height in cm");
+    }
+    var chk = btn("chk", null, function () { toggleSet(it, i, row, chk); }, "Complete set " + (i + 1));
+    chk.appendChild(icon("check"));
+    chk.setAttribute("aria-pressed", String(!!(s && s.done)));
+    row.appendChild(chk);
+    return row;
+  }
+  function toggleSet(it, i, row, chk) {
+    var w = S.wo, s = setFor(w.ds, w.k, w.wk, it.k, i);
+    if (!s.done) {
+      Array.prototype.forEach.call(row.querySelectorAll("input.sin"), function (x) {
+        if (!x.value && x.placeholder) { x.value = x.placeholder; x.dispatchEvent(new Event("input")); }
+      });
+      s.done = true;
+    } else s.done = false;
+    row.classList.toggle("done", s.done);
+    chk.setAttribute("aria-pressed", String(s.done));
+    ensureLog(w.ds, w.k, w.wk);
+    touchLog(w.id); paintWoProgress();
+    if (s.done) afterSet(it, i);
+  }
+  function afterSet(it, i) {
+    var w = S.wo, t = totals(S.logs[w.id], w.k, w.wk);
+    if (t.done >= t.tot) { S.rest = null; paintRest(); return; }
+    if (S.settings.rest && it.rest > 0) startRest(it.rest, nextUp(it, i));
+  }
+  function nextUp(it, i) {
+    var w = S.wo, c = ctx(w.wk), items = SESSIONS[w.k].items, log = S.logs[w.id];
+    for (var a = items.indexOf(it); a < items.length; a++) {
+      var x = items[a], n = rowCount(log, x, c);
+      for (var j = (x === it ? 0 : 0); j < n; j++) {
+        var s = getSet(w.id, x.k, j);
+        if (!(s && s.done)) return itemName(x, c.ph) + " · set " + (j + 1);
+      }
+    }
+    return "";
+  }
+  function paintWoProgress() {
+    if (!S.wo) return;
+    var w = S.wo, t = totals(S.logs[w.id], w.k, w.wk), b = $("woBar");
+    if (b) { b.firstChild.style.width = (t.tot ? Math.round(t.done / t.tot * 100) : 0) + "%"; b.classList.toggle("full", t.tot > 0 && t.done >= t.tot); }
+  }
+  function tickClock() {
+    if (!S.wo) return;
+    var ck = $("woClock"), l = S.logs[S.wo.id];
+    if (!ck) return;
+    if (l && l.startedAt) ck.textContent = clock((l.finishedAt || Date.now()) - l.startedAt) + (l.finishedAt ? " · finished" : "");
+    else { var t = totals(l, S.wo.k, S.wo.wk); ck.textContent = t.done + "/" + t.tot + " sets"; }
+  }
+  setInterval(tickClock, 1000);
+
+  function finishWorkout() {
+    var w = S.wo; if (!w) return;
+    var l = S.logs[w.id];
+    if (l && l.finishedAt) { closeWorkout(); return; }
+    var t = totals(l, w.k, w.wk);
+    if (t.done === 0) {
+      openSheet("Nothing logged yet", html("<p>Tick at least one set to save this workout, or close it and come back later.</p>"), [
+        { label: "Close workout", onClick: function () { closeSheet(); closeWorkout(); } },
+        { label: "Keep going", ghost: true, onClick: closeSheet }
+      ]);
+      return;
+    }
+    if (t.done < t.tot) {
+      openSheet("Finish workout?", html("<p>" + t.done + " of " + t.tot + " sets are done. Unfinished sets stay empty.</p>"), [
+        { label: "Finish workout", onClick: function () { closeSheet(); doFinish(); } },
+        { label: "Keep going", ghost: true, onClick: closeSheet }
+      ]);
+    } else doFinish();
+  }
+  function doFinish() {
+    var w = S.wo, l = ensureLog(w.ds, w.k, w.wk);
+    if (!l.startedAt) l.startedAt = l.updated || Date.now();
+    l.finishedAt = Date.now();
+    touchLog(w.id);
+    S.rest = null; paintRest();
+    showSummary(w);
+  }
+  function bestIn(log, ek, f) {
+    var best = null, e = log && log.ex && log.ex[ek];
+    (e && e.sets || []).forEach(function (s) { var v = s.done ? num(s[f]) : null; if (v != null && (best == null || v > best)) best = v; });
+    return best;
+  }
+  function bestEver(ek, f, exceptId) {
+    var best = null;
+    Object.keys(S.logs).forEach(function (id) { if (id === exceptId) return; var v = bestIn(S.logs[id], ek, f); if (v != null && (best == null || v > best)) best = v; });
+    return best;
+  }
+  function showSummary(w) {
+    var l = S.logs[w.id], t = totals(l, w.k, w.wk), sess = SESSIONS[w.k], c = ctx(w.wk);
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", sess.title + " · " + fmt(parseISO(w.ds), { weekday: "long", day: "numeric", month: "short" })));
+    var g = el("div", "statgrid");
+    function stat(v, lbl) { var s = el("div", "stat"); s.appendChild(el("b", null, v)); s.appendChild(el("span", null, lbl)); g.appendChild(s); }
+    stat(l.startedAt && l.finishedAt && l.finishedAt - l.startedAt < 6 * 3600e3 ? dur(l.finishedAt - l.startedAt) : "—", "Duration");
+    stat(t.done + "/" + t.tot, "Sets");
+    var vol = 0;
+    sess.items.forEach(function (it) { if (logType(it, c.ph) !== "kgreps") return; var e = l.ex[it.k]; (e && e.sets || []).forEach(function (s) { if (s.done) vol += (num(s.kg) || 0) * (num(s.reps) || 0); }); });
+    stat(vol ? (S.settings.unit === "lb" ? Math.round(vol * 2.20462) : Math.round(vol)) + " " + unit() : "—", "Volume");
+    body.appendChild(g);
+    var list = el("ul", "rows");
+    sess.items.forEach(function (it) {
+      var type = logType(it, c.ph), f = type === "touch" ? "cm" : type === "kgreps" ? "kg" : null;
+      if (!f) return;
+      var v = bestIn(l, it.k, f); if (v == null) return;
+      var prevBest = bestEver(it.k, f, w.id), li = el("li");
+      li.appendChild(el("span", null, itemName(it, c.ph)));
+      var r = el("span", "r", f === "kg" ? kgOut(v) + " " + unit() : v + " cm");
+      if (prevBest == null || v > prevBest) { r.appendChild(document.createTextNode(" ")); r.appendChild(el("span", "pb", "PB")); }
+      li.appendChild(r); list.appendChild(li);
+    });
+    if (list.children.length) body.appendChild(list);
+    openSheet("Workout complete", body, [{ label: "Done", onClick: function () { closeSheet(); closeWorkout(); } }]);
+  }
+
+  // =============== rest timer ===============
+  function startRest(sec, next) { S.rest = { end: Date.now() + sec * 1000, total: sec * 1000, next: next, over: false, last: null }; paintRest(); }
+  function paintRest() {
+    var r = S.rest, bar = $("restbar");
+    if (!r) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var left = Math.max(0, r.end - Date.now());
+    $("restTime").textContent = r.over ? "Go" : clock(left);
+    $("restNext").textContent = r.over ? "Rest over" + (r.next ? " · " + r.next : "") : r.next ? "Next: " + r.next : "Rest";
+    $("restFill").style.width = (r.over ? 100 : Math.min(100, 100 * (1 - left / r.total))) + "%";
+    $("restIn").classList.toggle("over", r.over);
+    $("restSkip").textContent = r.over ? "Close" : "Skip";
+  }
+  function tickRest() {
+    var r = S.rest; if (!r || r.over) return;
+    var left = r.end - Date.now(), sec = Math.ceil(left / 1000);
+    if (sec !== r.last) { r.last = sec; if (sec > 0 && sec <= 3) beep(880, 0.08); }
+    if (left <= 0) {
+      r.over = true; beep(990, 0.45); buzz([200, 100, 200]); flashEl($("restIn"));
+      setTimeout(function () { if (S.rest === r) { S.rest = null; paintRest(); } }, 6000);
+    }
+    paintRest();
+  }
+  setInterval(tickRest, 250);
+  $("restMinus").addEventListener("click", function () { if (S.rest && !S.rest.over) { S.rest.end = Math.max(Date.now() + 1000, S.rest.end - 15000); paintRest(); } });
+  $("restPlus").addEventListener("click", function () { if (S.rest) { if (S.rest.over) { S.rest.over = false; S.rest.end = Date.now(); S.rest.total = 0; } S.rest.end += 15000; S.rest.total += 15000; paintRest(); } });
+  $("restSkip").addEventListener("click", function () { S.rest = null; paintRest(); });
+
+  // =============== hold timer ===============
+  var TM = null, wakeLock = null, RING_C = 2 * Math.PI * 54;
+  function openTimer(o) {
+    beep(660, 0.04);
+    S.rest = null; paintRest();
+    TM = o;
+    $("tmName").textContent = o.name;
+    $("tmSet").textContent = "Set " + (o.i + 1) + " · " + o.secs + " s" + (o.sides ? " per side" : "");
+    $("timer").hidden = false;
+    try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { wakeLock = l; }, function () {}); } catch (e) {}
+    o.phases = [{ label: "Get ready", s: 5, ready: true }];
+    if (o.sides) o.phases.push({ label: "Side 1", s: o.secs }, { label: "Switch sides", s: 5, ready: true }, { label: "Side 2", s: o.secs });
+    else o.phases.push({ label: "Hold", s: o.secs });
+    o.pi = 0; o.paused = false; o.finished = false;
+    beginPhase();
+    $("tmPause").focus();
+  }
+  function beginPhase() { TM.end = Date.now() + TM.phases[TM.pi].s * 1000; TM.lastSec = null; paintTimer(); }
+  function tickTimer() {
+    var o = TM; if (!o || o.paused || o.finished) return;
+    var ph = o.phases[o.pi], left = Math.max(0, o.end - Date.now()), sec = Math.ceil(left / 1000);
+    if (sec !== o.lastSec) { o.lastSec = sec; if (sec > 0 && sec <= 3) beep(ph.ready ? 520 : 880, 0.08); }
+    if (left <= 0) {
+      if (o.pi < o.phases.length - 1) { o.pi++; beep(ph.ready ? 990 : 700, 0.2); buzz(150); flashEl($("timer")); beginPhase(); return; }
+      o.finished = true; beep(990, 0.5); buzz([200, 100, 200]); flashEl($("timer"));
+      if (S.wo) {
+        var w = S.wo, s = setFor(w.ds, w.k, w.wk, o.it.k, o.i);
+        s.secs = String(o.secs); s.done = true;
+        touchLog(w.id); refreshCard(o.it); paintWoProgress();
+      }
+    }
+    paintTimer();
+  }
+  function paintTimer() {
+    var o = TM; if (!o) return;
+    var ph = o.phases[o.pi], left = o.paused ? o.rem : Math.max(0, o.end - Date.now());
+    var frac = o.finished ? 1 : 1 - left / (ph.s * 1000);
+    $("tmArc").style.strokeDashoffset = String(RING_C * (1 - frac));
+    $("tmRing").className = "ring" + (o.finished ? " donec" : ph.ready ? " ready" : "");
+    $("tmNum").textContent = o.finished ? "✓" : String(Math.ceil(left / 1000));
+    $("tmPhase").textContent = o.finished ? "Set done" : o.paused ? "Paused" : ph.label;
+    $("tmPause").textContent = o.finished ? "Done" : o.paused ? "Resume" : "Pause";
+    $("tmStop").hidden = o.finished;
+  }
+  function closeTimer(completed) {
+    var o = TM; TM = null;
+    $("timer").hidden = true;
+    try { if (wakeLock) wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+    if (completed && o && S.wo) afterSet(o.it, o.i);
+  }
+  $("tmPause").addEventListener("click", function () {
+    var o = TM; if (!o) return;
+    if (o.finished) { closeTimer(true); return; }
+    if (o.paused) { o.paused = false; o.end = Date.now() + o.rem; } else { o.paused = true; o.rem = Math.max(0, o.end - Date.now()); }
+    paintTimer();
+  });
+  $("tmStop").addEventListener("click", function () { closeTimer(false); });
+  setInterval(tickTimer, 200);
+
+  // =============== HISTORY ===============
+  function renderHistory() {
+    var box = $("view-history"); box.innerHTML = "";
+    var head = el("header", "hello"); head.appendChild(el("h1", null, "History")); box.appendChild(head);
+    var seg = el("div", "seg wide");
+    [["list", "Workouts"], ["calendar", "Calendar"]].forEach(function (o) {
+      var b = btn(null, o[1], function () { S.histMode = o[0]; renderHistory(); });
+      b.setAttribute("aria-pressed", String(S.histMode === o[0])); seg.appendChild(b);
+    });
+    box.appendChild(seg);
+    if (S.histMode === "calendar") { box.appendChild(monthCalendar()); return; }
+
+    var ids = Object.keys(S.logs).filter(function (id) { var l = S.logs[id]; return l && SESSIONS[l.session] && parseISO(l.date) && (l.finishedAt || anyDone(l)); })
+      .sort(function (a, b) { var x = S.logs[a], y = S.logs[b]; return x.date < y.date ? 1 : x.date > y.date ? -1 : (y.updated || 0) - (x.updated || 0); });
+    if (!ids.length) {
+      var e = el("div", "empty"); e.appendChild(el("b", null, "No workouts yet")); e.appendChild(el("span", null, "Start today's session and it shows up here."));
+      box.appendChild(e); return;
+    }
+    var thisMon = iso(mondayOf(new Date())), lastMon = iso(addDays(mondayOf(new Date()), -7)), group = null, gkey = null;
+    ids.forEach(function (id) {
+      var l = S.logs[id], d = parseISO(l.date), mk = iso(mondayOf(d));
+      if (mk !== gkey) {
+        gkey = mk; group = el("section", "hgroup");
+        group.appendChild(el("h3", "gtitle", mk === thisMon ? "This week" : mk === lastMon ? "Last week" : "Week of " + fmt(mondayOf(d), { day: "numeric", month: "short" })));
+        box.appendChild(group);
+      }
+      var t = totals(l, l.session, weekOf(d));
+      var row = btn("hrow", null, function () { openWorkout(l.date, l.session); });
+      var badge = el("span", "dbadge"); badge.appendChild(el("small", null, DAYS[dow(d)])); badge.appendChild(el("b", null, String(d.getDate())));
+      row.appendChild(badge);
+      var txt = el("span", "txt");
+      txt.appendChild(el("b", null, SESSIONS[l.session].title + " · " + SESSIONS[l.session].sub));
+      var meta = [t.done + "/" + t.tot + " sets"];
+      if (l.startedAt && l.finishedAt && l.finishedAt - l.startedAt < 6 * 3600e3) meta.unshift(dur(l.finishedAt - l.startedAt));
+      var bt = bestIn(l, "approach", "cm"); if (bt != null) meta.push("best touch " + bt + " cm");
+      if (!l.finishedAt) meta.push("not finished");
+      txt.appendChild(el("span", null, meta.join(" · ")));
+      row.appendChild(txt);
+      var ch = icon("right"); ch.className = "ico chev"; row.appendChild(ch);
+      group.appendChild(row);
+    });
+  }
+  function monthCalendar() {
+    var now = new Date();
+    if (!S.histMonth) S.histMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    var m0 = S.histMonth, y = m0.getFullYear(), mo = m0.getMonth();
+    var first = new Date(y, mo, 1), last = new Date(y, mo + 1, 0);
+    var minMonth = new Date(startDate().getFullYear(), startDate().getMonth() - 1, 1);
+    var maxMonth = new Date(now.getFullYear(), now.getMonth() + 12, 1);
+    var wrap = el("div", "cal");
+    var head = el("div", "cal-head");
+    var pv = btn("iconbtn", null, function () { S.histMonth = new Date(y, mo - 1, 1); renderHistory(); }, "Previous month"); pv.appendChild(icon("left"));
+    pv.disabled = first <= minMonth;
+    var nx = btn("iconbtn", null, function () { S.histMonth = new Date(y, mo + 1, 1); renderHistory(); }, "Next month"); nx.appendChild(icon("right"));
+    nx.disabled = first >= maxMonth;
+    var title = el("div", "cal-title");
+    title.appendChild(el("b", null, fmt(first, { month: "long", year: "numeric" })));
+    var midWk = weekOf(addDays(first, 14));
+    title.appendChild(el("span", null, midWk >= 1 ? "Cycle " + cycleOf(midWk) : midWk === 0 ? "Test week" : "Before the program"));
+    head.appendChild(pv); head.appendChild(title); head.appendChild(nx);
+    wrap.appendChild(head);
+
+    var grid = el("div", "mgrid"), tdy = todayISO();
+    grid.appendChild(el("span"));
+    DAYS.forEach(function (n) { grid.appendChild(el("span", "ch", n.charAt(0))); });
+    for (var mon = mondayOf(first); mon <= last; mon = addDays(mon, 7)) {
+      var wk = weekOf(mon), w = cw(wk);
+      var rl = el("span", "rw", wk < 0 ? "" : wk === 0 ? "T" : "W" + w);
+      if (wk >= 1) rl.style.setProperty("--c", "var(--p" + (phaseOf(wk) + 1) + ")");
+      if (wk >= 1 && isDeload(wk)) rl.title = w === 12 ? "Taper" : "Deload";
+      grid.appendChild(rl);
+      for (var d = 0; d < 7; d++) {
+        (function (date) {
+          var ds = iso(date), st = dayStatus(date), p = dayPlan(date), inMonth = date.getMonth() === mo;
+          var cell = btn("mday" + (inMonth ? "" : " out") + (st === "done" || st === "part" ? " " + st : "") + (ds === tdy ? " today" : ""), null, function () {
+            S.selDate = ds; go("today");
+          });
+          cell.appendChild(el("span", "num", String(date.getDate())));
+          var dots = el("span", "dots");
+          if (st === "plan") dots.appendChild(el("i", ds < tdy ? "miss" : ""));
+          if (p.vb) dots.appendChild(el("i", "vb"));
+          cell.appendChild(dots);
+          var what = p.keys.map(function (k) { return SESSIONS[k].title; }); if (p.vb) what.push("volleyball");
+          cell.setAttribute("aria-label", fmt(date, { weekday: "long", day: "numeric", month: "long" }) + ": " + (what.join(", ") || "rest") + (st === "done" ? ", done" : st === "part" ? ", started" : st === "plan" && ds < tdy ? ", missed" : ""));
+          grid.appendChild(cell);
+        })(addDays(mon, d));
+      }
+    }
+    wrap.appendChild(grid);
+    var lg = el("div", "legend");
+    [["done", "Done"], ["part", "Started"], ["plan", "Planned"], ["vb", "Volleyball"]].forEach(function (x) {
+      var s = el("span"); s.appendChild(el("i", "k-" + x[0])); s.appendChild(document.createTextNode(x[1])); lg.appendChild(s);
+    });
+    wrap.appendChild(lg);
+    return wrap;
+  }
+
+  // =============== PROGRESS ===============
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function touchPoints() {
+    return Object.keys(S.logs).map(function (id) { var l = S.logs[id]; return l && parseISO(l.date) ? { date: l.date, cm: bestIn(l, "approach", "cm") } : null; })
+      .filter(function (p) { return p && p.cm != null && p.cm >= 150 && p.cm <= 400; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  function renderProgress() {
+    var box = $("view-progress"); box.innerHTML = "";
+    var head = el("header", "hello"); head.appendChild(el("h1", null, "Progress")); box.appendChild(head);
+    var reach = num(S.settings.reach), vert = num(S.settings.vert), pts = touchPoints();
+    var bestLogged = pts.reduce(function (m, p) { return Math.max(m, p.cm); }, 0), est = reach != null && vert != null ? reach + vert : null, touchH = bestLogged || est;
+
+    var card = el("section", "card");
+    card.appendChild(el("h3", null, "Dunk tracker"));
+    if (touchH == null) card.appendChild(el("p", "muted", "Add your standing reach and vertical in Settings, or log an approach touch in Gym A."));
+    else {
+      var big = el("div", "big");
+      big.appendChild(el("strong", null, String(Math.round(touchH)))); big.appendChild(el("span", "muted", "cm")); big.appendChild(el("span", "imp", ftin(touchH)));
+      card.appendChild(big);
+      card.appendChild(el("p", "muted", bestLogged ? "Best logged approach touch" : "Estimate from your reach + vertical"));
+      var ul = el("ul", "rows");
+      TARGETS.forEach(function (t) {
+        var li = el("li"), l = el("span", null, t.label + " "); l.appendChild(el("span", "muted mono", t.h + " cm")); li.appendChild(l);
+        var gap = Math.round(t.h - touchH);
+        li.appendChild(el("span", "r " + (gap <= 0 ? "ok" : "short"), gap <= 0 ? "There ✓" : gap + " cm / " + inch(gap) + " to go"));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    box.appendChild(card);
+
+    var cc = el("section", "card"); cc.appendChild(el("h3", null, "Approach touch"));
+    if (!pts.length) cc.appendChild(el("p", "muted", "Log jump heights in Gym A's max approach jumps and your best each session charts here, against the rim and the dunk line."));
+    else cc.appendChild(chart(pts));
+    box.appendChild(cc);
+
+    var pc = el("section", "card"); pc.appendChild(el("h3", null, "Personal bests"));
+    var pl = el("ul", "rows");
+    PBS.forEach(function (x) {
+      var best = null;
+      Object.keys(S.logs).forEach(function (id) {
+        var l = S.logs[id], e = l && l.ex && l.ex[x.k];
+        (e && e.sets || []).forEach(function (s) { var v = s.done ? num(s[x.f]) : null; if (v != null && (!best || v > best.v)) best = { v: v, reps: s.reps, date: l.date }; });
+      });
+      if (!best) return;
+      var li = el("li"); li.appendChild(el("span", null, x.n));
+      var d = parseISO(best.date);
+      li.appendChild(el("span", "r", (x.f === "kg" ? kgOut(best.v) + " " + unit() + (best.reps ? " × " + best.reps : "") : best.v + " cm") + (d ? " · " + fmt(d, { day: "numeric", month: "short" }) : "")));
+      pl.appendChild(li);
+    });
+    if (!pl.children.length) pl.appendChild(el("li", "muted", "Your best lifts and jumps show up here as you log them."));
+    pc.appendChild(pl);
+    box.appendChild(pc);
+
+    var kc = el("section", "card"); kc.appendChild(el("h3", null, "Consistency"));
+    kc.appendChild(el("p", "muted", "Sessions done each week, last 8 weeks"));
+    var bars = el("div", "bars"), thisMon = mondayOf(new Date());
+    for (var i = 7; i >= 0; i--) {
+      var mon = addDays(thisMon, -7 * i), planned = 0, done = 0;
+      for (var d = 0; d < 7; d++) {
+        var date = addDays(mon, d), ds = iso(date), wk = weekOf(date), p = dayPlan(date);
+        planned += p.planned.length;
+        p.keys.forEach(function (k) { if (sessionState(S.logs[logId(ds, k)], k, wk) === "done") done++; });
+      }
+      var b = el("div", "bar" + (planned && done >= planned ? " full" : "") + (i === 0 ? " now" : ""));
+      var col = el("div", "col"), fill = el("i"); fill.style.height = (planned ? Math.min(100, Math.round(done / planned * 100)) : 0) + "%";
+      col.appendChild(fill); col.title = done + " of " + planned;
+      b.appendChild(col);
+      var wkn = weekOf(mon);
+      b.appendChild(el("span", null, wkn < 0 ? "–" : wkn === 0 ? "T" : "W" + cw(wkn)));
+      b.setAttribute("aria-label", "Week of " + fmt(mon, { day: "numeric", month: "short" }) + ": " + done + " of " + planned + " sessions");
+      bars.appendChild(b);
+    }
+    kc.appendChild(bars);
+    box.appendChild(kc);
+  }
+  function chart(pts) {
+    var W = 340, H = 180, pl = 10, pr = 10, pt = 16, pb = 26;
+    var vals = pts.map(function (p) { return p.cm; });
+    var lo = Math.min.apply(null, vals.concat([303])) - 4, hi = Math.max.apply(null, vals.concat([322])) + 4;
+    function y(v) { return pt + (hi - v) / (hi - lo) * (H - pt - pb); }
+    function x(i) { return pts.length < 2 ? W / 2 : pl + 8 + i * (W - pl - pr - 16) / (pts.length - 1); }
+    var f = 'font-family="Geist Mono, monospace"';
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Best approach touch per session">';
+    [[305, "Rim 305"], [320, "Dunk 320"]].forEach(function (r) {
+      s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(r[0]).toFixed(1) + '" y2="' + y(r[0]).toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1"/>';
+      s += '<text x="' + pl + '" y="' + (y(r[0]) - 5).toFixed(1) + '" fill="var(--muted)" ' + f + ' font-size="10">' + r[1] + "</text>";
+    });
+    if (pts.length > 1) s += '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (p, i) { return x(i).toFixed(1) + "," + y(p.cm).toFixed(1); }).join(" ") + '"/>';
+    pts.forEach(function (p, i) {
+      var last = i === pts.length - 1;
+      s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.cm).toFixed(1) + '" r="' + (last ? 5 : 3) + '" fill="' + (last ? "var(--accent)" : "var(--surface)") + '" stroke="var(--accent)" stroke-width="2"/>';
+    });
+    var lp = pts[pts.length - 1], lx = x(pts.length - 1);
+    s += '<text x="' + Math.min(lx, W - pr - 4).toFixed(1) + '" y="' + (y(lp.cm) - 10).toFixed(1) + '" text-anchor="end" fill="var(--ink)" ' + f + ' font-size="11" font-weight="700">' + esc(Math.round(lp.cm)) + "</text>";
+    s += '<text x="' + pl + '" y="' + (H - 6) + '" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(pts[0].date), { day: "numeric", month: "short" })) + "</text>";
+    if (pts.length > 1) s += '<text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(lp.date), { day: "numeric", month: "short" })) + "</text>";
+    var d = el("div"); d.innerHTML = s + "</svg>"; return d;
+  }
+
+  // =============== SETTINGS ===============
+  function group(title, rows, foot) {
+    var g = el("section", "sgroup");
+    if (title) g.appendChild(el("h3", "gtitle", title));
+    var c = el("div", "sg-card"); rows.forEach(function (r) { if (r) c.appendChild(r); }); g.appendChild(c);
+    if (foot) g.appendChild(el("p", "sg-foot", foot));
+    return g;
+  }
+  function lbl(t, sub) { var l = el("span", "lbl"); l.appendChild(el("b", null, t)); if (sub) l.appendChild(el("span", null, sub)); return l; }
+  function rowInput(t, sub, id, value, opts, onChange) {
+    var r = el("div", "set-row"), lb = lbl(t, sub);
+    var x = el("input", "val"); x.id = id; x.type = opts.type || "text"; if (opts.mode) x.inputMode = opts.mode; if (opts.ph) x.placeholder = opts.ph;
+    x.value = value == null ? "" : String(value);
+    x.addEventListener(opts.type === "time" ? "change" : "input", function () { onChange(x.value); });
+    var l2 = el("label"); l2.htmlFor = id; l2.appendChild(lb); l2.style.minWidth = "0";
+    r.appendChild(l2); r.appendChild(x);
+    return r;
+  }
+  function rowSwitch(t, sub, on, onChange) {
+    var r = el("div", "set-row"), sw = btn("switch", null, function () { var v = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", String(v)); onChange(v); }, t);
+    sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", String(!!on));
+    r.appendChild(lbl(t, sub)); r.appendChild(sw);
+    return r;
+  }
+  function rowSeg(t, options, value, onChange) {
+    var r = el("div", "set-row"), seg = el("div", "seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", t);
+    options.forEach(function (o) {
+      var b = btn(null, o[1], function () { onChange(o[0]); });
+      b.setAttribute("aria-pressed", String(value === o[0])); seg.appendChild(b);
+    });
+    r.appendChild(lbl(t)); r.appendChild(seg);
+    return r;
+  }
+  function rowNav(t, sub, onClick) {
+    var r = btn("set-row", null, onClick); r.appendChild(lbl(t, sub));
+    var rt = el("span", "right"); rt.appendChild(icon("right")); r.appendChild(rt);
+    return r;
+  }
+  function settingsChanged() { saveSettings(); renderSettings(); }
+  function renderSettings() {
+    var box = $("view-settings");
+    if (focusIn(box)) return;
+    box.innerHTML = "";
+    var st = S.settings;
+    var head = el("header", "hello"); head.appendChild(el("h1", null, "Settings")); box.appendChild(head);
+
+    box.appendChild(group("Profile", [
+      rowInput("Standing reach", "Flat feet, one arm up", "s-reach", st.reach, { mode: "decimal", ph: "cm" }, function (v) { st.reach = num(v); saveSettings(); }),
+      rowInput("Approach vertical", "Your best estimate, in cm", "s-vert", st.vert, { mode: "decimal", ph: "cm" }, function (v) { st.vert = num(v); saveSettings(); })
+    ], "Used for dunk maths until you log real jump heights."));
+
+    var vbBlock = el("div", "set-block");
+    vbBlock.appendChild(lbl("Volleyball days", "Your sessions are planned around these"));
+    var days = el("div", "days7"); days.setAttribute("role", "group"); days.setAttribute("aria-label", "Volleyball days");
+    DAYS.forEach(function (n, d) {
+      var b = btn(null, n, function () {
+        st.vbDays = has(st.vbDays, d) ? st.vbDays.filter(function (x) { return x !== d; }) : st.vbDays.concat([d]).sort(function (a, c) { return a - c; });
+        settingsChanged();
+      });
+      b.setAttribute("aria-pressed", String(has(st.vbDays, d))); days.appendChild(b);
+    });
+    vbBlock.appendChild(days);
+    var wkRow = el("div", "set-row"), nowWk = weekOf(new Date());
+    wkRow.appendChild(lbl("Program week", "Cycle " + cycleOf(nowWk) + " started " + fmt(addDays(startDate(), (cycleOf(nowWk) - 1) * 84), { day: "numeric", month: "short" })));
+    var stp = el("div", "stepper");
+    var mi = btn("iconbtn", null, function () { st.start = iso(addDays(startDate(), 7)); settingsChanged(); }, "Earlier week"); mi.textContent = "−";
+    var pl = btn("iconbtn", null, function () { st.start = iso(addDays(startDate(), -7)); settingsChanged(); }, "Later week"); pl.textContent = "+";
+    stp.appendChild(mi); stp.appendChild(el("b", null, nowWk <= 0 ? (nowWk === 0 ? "Test" : String(nowWk)) : "C" + cycleOf(nowWk) + " W" + cw(nowWk))); stp.appendChild(pl);
+    wkRow.appendChild(stp);
+    var plan = weekPlan(), schedText = DAYS.map(function (n, d) {
+      var it = plan.days[d].map(function (x) { return x.k === "vb" ? "VB" : SESSIONS[x.k].title; });
+      return it.length ? n + ": " + it.join(", ") : null;
+    }).filter(Boolean).join(" · ");
+    box.appendChild(group("Schedule", [vbBlock, wkRow], schedText));
+
+    box.appendChild(group("Workouts", [
+      rowSwitch("Rest timer", "Starts when you tick a set", st.rest, function (v) { st.rest = v; saveSettings(); }),
+      rowSwitch("Sounds", "Beeps for timers, at media volume", st.sound, function (v) { st.sound = v; saveSettings(); }),
+      rowSwitch("Vibration", S.local ? "Buzzes when timers finish" : "May not work inside the Claude app", st.vibrate, function (v) { st.vibrate = v; saveSettings(); }),
+      rowSeg("Weight unit", [["kg", "kg"], ["lb", "lb"]], st.unit, function (v) { st.unit = v; settingsChanged(); })
+    ]));
+
+    var remRows = [rowSwitch("In-app reminders", "Pop up while the app is open", st.remind, function (v) { st.remind = v; saveSettings(); checkDue(); renderSettings(); })];
+    if (st.remind) ORDER.forEach(function (k) {
+      remRows.push(rowInput(SESSIONS[k].title, SESSIONS[k].sub, "s-t-" + k, st.times[k] || "", { type: "time" }, function (v) {
+        st.times[k] = /^\d{2}:\d{2}$/.test(v) ? v : ""; saveSettings(); checkDue();
+      }));
+    });
+    remRows.push(rowNav("Phone calendar reminders", "Get alerts when the app is closed", function () { openSheet("Phone reminders", html(GUIDE.calendar)); }));
+    box.appendChild(group("Reminders", remRows));
+
+    box.appendChild(group("Appearance", [rowSeg("Theme", [["system", "Auto"], ["light", "Light"], ["dark", "Dark"]], st.theme, function (v) { st.theme = v; applyTheme(); settingsChanged(); })]));
+
+    box.appendChild(group("Program guide", [
+      rowNav("How the program works", "Blocks, cycles and progression", function () { openSheet("How it works", html(GUIDE.how)); }),
+      rowNav("Training rules", null, function () { openSheet("Training rules", html(GUIDE.rules)); }),
+      rowNav("Knee & Achilles pain", null, function () { openSheet("Pain guide", html(GUIDE.pain)); }),
+      rowNav("Test day", null, function () { openSheet("Test day", html(GUIDE.test)); }),
+      rowNav("Approach & dunk cues", null, function () { openSheet("Approach & dunk", html(GUIDE.cues)); }),
+      rowNav("Recovery", null, function () { openSheet("Recovery", html(GUIDE.recovery)); })
+    ]));
+
+    var dataRows = [];
+    if (S.local) {
+      dataRows.push(rowNav("Back up workout log", lastBackupText(), exportLog));
+      dataRows.push(rowNav("Restore from backup", "Load a .json backup file", importLog));
+    } else if (S.downloads) dataRows.push(rowNav("Export workout log", "Saves a .json file of every workout", exportLog));
+    dataRows.push(rowNav("About", "Sources and credits", function () { openSheet("About", html(GUIDE.about)); }));
+    box.appendChild(group("Data", dataRows, S.local ? "Your log is stored only on this phone. Back it up now and then: the file goes to Downloads, and you can move it to Google Drive." : null));
+  }
+  function focusIn(node) { var a = document.activeElement; return !!(a && node.contains(a) && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")); }
+  function exportLog() {
+    if (!S.downloads) return;
+    var data = JSON.stringify({ exported: new Date().toISOString(), settings: S.settings, logs: S.logs }, null, 2);
+    var name = S.local ? "road-to-the-rim-backup-" + todayISO() + ".json" : "road-to-the-rim-log.json";
+    S.downloads.save({ filename: name, data: data }).then(function () {
+      if (!S.local) return;
+      try { localStorage.setItem("rttr-last-backup", String(Date.now())); } catch (e) {}
+      if (S.view === "settings") renderSettings();
+    }, function (e) {
+      if (e && e.code === "host_unavailable") setStatus("This app can't save files here. Open it in Chrome to export.");
+    });
+  }
+  var GUIDE = {
+    how: '<div class="block" style="--c:var(--p1)"><b>Base · weeks 1–4</b><p>General strength, tendon capacity, landings and approach technique. Few jumps, all maximal.</p></div>' +
+      '<div class="block" style="--c:var(--p2)"><b>Strength-Power · weeks 5–8</b><p>Heavier lifts, loaded jumps, faster plyos, quicker approach.</p></div>' +
+      '<div class="block" style="--c:var(--p3)"><b>Speed &amp; Peak · weeks 9–12</b><p>Strength held at low volume. Reactive work, sprints and full-speed approaches with a ball.</p></div>' +
+      '<p class="muted">Weeks 4 and 8 are deloads that end with a test. Week 12 is a taper and test, then the next cycle starts at week 1.</p>' +
+      '<ul class="plain"><li>Start each cycle\'s lifts a little heavier than week 1 of the last one. Each exercise shows last cycle\'s best.</li><li>Raise the depth-jump box 5–10 cm if ground contacts stay quick.</li><li>Push approach speed from week 1.</li><li>If your touch stalls for a whole cycle, hold strength steady and spend more time on speed and technique.</li></ul>' +
+      '<p class="muted">Built on THP\'s published ideas: strength, plyometrics, periodization, tendon management and technique, trained together every week.</p>',
+    rules: '<ul class="plain"><li><b>Every jump is a test.</b> Full effort, full rest, against a target. Two clearly short jumps in a row and you\'re done jumping for the day.</li><li><b>Expect a dip</b> in weeks 2–3 of each block. It comes back higher after the deload.</li><li><b>Volleyball counts.</b> In heavy volleyball weeks, cut gym jumps first and keep the lifting.</li><li><b>Progress</b>: week 1 of a block leave 3 reps in the tank; weeks 2–3 add 2.5–5 kg while reps stay fast. Deloads: half the sets at about 90%.</li></ul>',
+    pain: '<div class="light" style="--c:var(--good)"><b>Green · 0–3/10</b><span>Mild and gone by next morning. Train as written.</span></div>' +
+      '<div class="light" style="--c:var(--warn)"><b>Amber · 4–5/10</b><span>Or sore next morning. Halve jumps and plyos, keep lifting, do Home A\'s holds daily.</span></div>' +
+      '<div class="light" style="--c:var(--bad)"><b>Red · 6+/10</b><span>Or worse week to week. Stop plyos, keep holds and pain-free lifting, and see a physio.</span></div>' +
+      '<p class="muted">Write your pain score in each workout\'s notes so you can spot trends.</p>',
+    test: '<p class="muted">Fresh day, never after volleyball. Full warm-up first. Chalk fingers on a wall, tape on a backboard, or a Vertec.</p><ul class="plain"><li>Standing reach, once. Update it in Settings.</li><li>Block jump reach: two feet, no step. Best of 3.</li><li>Approach touch: best of 5. Log it in Gym A\'s max approach jumps.</li><li>Broad jump: best of 3.</li></ul>',
+    cues: '<ul class="plain"><li>Penultimate step long and low, heel first.</li><li>Last step quick, planting right behind it.</li><li>Arms swing fully back on the penultimate, drive up through take-off.</li><li>Fastest approach you can still convert; raise it each block.</li><li>A two-hand gather into a two-foot take-off keeps more arm swing than a one-hand carry.</li><li>Dunk ladder: rim grab → volleyball → size 6 → size 7.</li><li>Film from the side every two weeks.</li></ul>',
+    recovery: '<ul class="plain"><li>Sleep 8 hours. Jump height is the first thing to drop when you\'re under-recovered.</li><li>Protein 130–175 g a day.</li><li>Hold bodyweight steady or lose slowly; no hard dieting in weeks 9–12.</li></ul>',
+    calendar: '<p>In-app reminders only show while the app is open. For alerts when it\'s closed, add the calendar file to Google Calendar once, from a computer:</p><ul class="plain"><li>At calendar.google.com, create a calendar called "Road to the Rim".</li><li>In its settings, set the default notification to 30 minutes before.</li><li>Settings → Import &amp; export → choose road-to-the-rim-reminders.ics → pick that calendar.</li></ul><p class="muted">The events then sync to your Pixel. Ask Claude for a new file if your volleyball days change.</p>',
+    about: '<p>Road to the Rim: a jump program for volleyball and dunking. Built on THP\'s published principles; not an official THP program. If you have ongoing knee or Achilles pain, get it checked before starting.</p><p class="src">Sources: <a href="https://studylib.net/doc/28741412/938787118-thp-e-book" target="_blank" rel="noopener">THP e-book copy</a> · <a href="https://recapio.com/digest/vertical-jump-training-phases-explained-by-isaiah-rivera" target="_blank" rel="noopener">Isaiah Rivera on training phases</a></p>'
+  };
+
+  // =============== reminders (in-app) ===============
+  var dismissed = {};
+  try { dismissed = JSON.parse(localStorage.getItem("rttr-dismissed") || "{}") || {}; } catch (e) { dismissed = {}; }
+  var dueNow = null;
+  function toMins(s) { var m = /^(\d{2}):(\d{2})$/.exec(String(s || "")); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function checkDue() {
+    var box = $("toast");
+    if (!S.ready || !S.settings.remind || S.wo) { box.hidden = true; return; }
+    var now = new Date(), ds = iso(now), mins = now.getHours() * 60 + now.getMinutes(), p = dayPlan(now), wk = weekOf(now);
+    var keys = p.planned.slice().sort(function (a, b) { return (toMins(S.settings.times[a]) || 0) - (toMins(S.settings.times[b]) || 0); });
+    dueNow = null;
+    keys.forEach(function (k) {
+      if (dueNow) return;
+      var t = toMins(S.settings.times[k]);
+      if (t == null || mins < t - 15) return;
+      var id = logId(ds, k);
+      if (dismissed[id]) return;
+      if (sessionState(S.logs[id], k, wk) === "done") return;
+      var tt = totals(S.logs[id], k, wk);
+      dueNow = { k: k, id: id, ds: ds, t: t, done: tt.done, tot: tt.tot };
+    });
+    if (!dueNow) { box.hidden = true; return; }
+    var msg = $("toastMsg"); msg.textContent = "";
+    msg.appendChild(el("b", null, SESSIONS[dueNow.k].title + " · " + SESSIONS[dueNow.k].sub));
+    msg.appendChild(document.createTextNode(mins < dueNow.t ? "Starts in " + (dueNow.t - mins) + " min" : dueNow.done > 0 ? dueNow.done + "/" + dueNow.tot + " sets done" : "Due at " + S.settings.times[dueNow.k]));
+    $("toastGo").textContent = dueNow.done > 0 ? "Continue" : "Start";
+    box.hidden = false;
+  }
+  $("toastX").appendChild(icon("close"));
+  $("toastGo").addEventListener("click", function () { if (dueNow) openWorkout(dueNow.ds, dueNow.k); });
+  $("toastX").addEventListener("click", function () {
+    if (!dueNow) return;
+    var today = todayISO(), keep = {};
+    Object.keys(dismissed).forEach(function (id) { if (id.indexOf(today + "_") === 0) keep[id] = 1; });
+    keep[dueNow.id] = 1; dismissed = keep;
+    try { localStorage.setItem("rttr-dismissed", JSON.stringify(dismissed)); } catch (e) {}
+    checkDue();
+  });
+  setInterval(checkDue, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { checkDue(); if (S.view === "today" && !S.wo) renderToday(); } });
+
+  // =============== navigation ===============
+  var VIEWS = ["today", "history", "progress", "settings"];
+  function renderView() {
+    if (S.view === "today") renderToday();
+    else if (S.view === "history") renderHistory();
+    else if (S.view === "progress") renderProgress();
+    else renderSettings();
+  }
+  function go(v, fromHash) {
+    if (v === "train") v = "today";
+    if (v === "plan") v = "settings";
+    if (VIEWS.indexOf(v) === -1) v = "today";
+    S.view = v;
+    VIEWS.forEach(function (x) { $("view-" + x).hidden = x !== v; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) {
+      if (b.getAttribute("data-view") === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    renderView();
+    if (!fromHash && location.hash !== "#" + v && !S.wo) { try { history.replaceState(null, "", "#" + v); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-view")); });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = location.hash.slice(1);
+    if (h === "workout") { if (!S.wo) { try { history.replaceState(null, "", "#" + S.view); } catch (e) {} } return; }
+    if (S.wo) { S.woPushed = false; closeWorkoutUI(); }
+    if (VIEWS.indexOf(h) !== -1 && h !== S.view) go(h, true);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    if (TM) closeTimer(false); else if (!$("sheet").hidden) closeSheet(); else if (S.wo) closeWorkout();
+  });
+  function isTextField(t) { return !!t && (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type !== "button" && t.type !== "checkbox")); }
+  document.addEventListener("focusin", function (ev) { if (isTextField(ev.target)) document.body.classList.add("typing"); });
+  document.addEventListener("focusout", function () { setTimeout(function () { if (!isTextField(document.activeElement)) document.body.classList.remove("typing"); }, 60); });
+
+  function refreshAfterData() {
+    if (!S.wo) {
+      if (S.view === "settings") renderSettings(); else renderView();
+    }
+    checkDue();
+  }
+
+  // =============== boot ===============
+  var startHash = location.hash.slice(1);
+  if (startHash === "workout") startHash = "today";
+  go(startHash, true);
+
+  var loadTimer = setTimeout(function () { setStatus("Can't reach your saved workouts yet. They'll load when the connection returns."); }, 10000);
+  var LOCAL_KEY = "rttr-data-v1";
+  var api = window.claude;
+  if (!api) { api = localApi(); S.local = true; }
+  if (api && api.use) {
+    Promise.resolve(api.use("downloads")).then(function (d) { S.downloads = d || null; if (S.view === "settings") renderSettings(); }, function () {});
+  }
+  Promise.resolve(api && api.use ? api.use("db") : null).then(function (db) {
+    if (!db) {
+      clearTimeout(loadTimer); S.ready = true; checkDue();
+      setStatus("Saving is off in this view. Sign in to claude.ai and open the app there to keep your log.");
+      return;
+    }
+    S.db = db;
+    var gotLogs = false;
+    db.collection("logs").onSnapshot(function (snap) {
+      var before = stable(S.logs), first = false;
+      snap.docs.forEach(function (d) {
+        if (busy(d.id)) return;
+        var body = d.data();
+        if (body && typeof body === "object") S.logs[d.id] = normLog(body);
+      });
+      snap.docChanges().forEach(function (ch) { if (ch.type === "removed" && !busy(ch.doc.id)) delete S.logs[ch.doc.id]; });
+      if (!snap.metadata.fromCache && !gotLogs) { gotLogs = true; first = true; S.ready = true; clearTimeout(loadTimer); if (!S.readOnly) setStatus(""); }
+      if (first || stable(S.logs) !== before) refreshAfterData();
+    }, function (e) { clearTimeout(loadTimer); writeErr(e); });
+    db.doc("settings/main").onSnapshot(function (snap) {
+      if (busy("__settings")) return;
+      var b = snap.exists ? snap.data() : null, before = stable(S.settings);
+      if (b) S.settings = parseSettings(b);
+      if (stable(S.settings) !== before) { planCache.key = null; applyTheme(); refreshAfterData(); }
+    }, function () {});
+  }, function () { clearTimeout(loadTimer); S.ready = true; checkDue(); setStatus("Saving is off in this view."); });
+
+  // =============== phone storage (standalone install, no claude.ai) ===============
+  // Same calls as the claude.ai db, kept in this browser's localStorage (key LOCAL_KEY, set before boot).
+  function localLoad() {
+    try {
+      var d = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+      if (d && typeof d === "object") return { settings: d.settings && typeof d.settings === "object" ? d.settings : null, logs: d.logs && typeof d.logs === "object" ? d.logs : {} };
+    } catch (e) {}
+    return { settings: null, logs: {} };
+  }
+  function localApi() {
+    var data = localLoad();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    function snapOf(id, body) { return { id: id, exists: body != null, data: function () { return body == null ? null : clone(body); } }; }
+    function write(fn) {
+      return new Promise(function (res, rej) {
+        try { fn(); localStorage.setItem(LOCAL_KEY, JSON.stringify(data)); res(); }
+        catch (e) { rej({ code: e && e.name === "QuotaExceededError" ? "quota_exceeded" : "write_failed", message: String(e) }); }
+      });
+    }
+    var db = {
+      collection: function () {
+        return {
+          onSnapshot: function (cb) {
+            setTimeout(function () { cb({ docs: Object.keys(data.logs).map(function (id) { return snapOf(id, data.logs[id]); }), docChanges: function () { return []; }, metadata: { fromCache: false } }); }, 0);
+            return function () {};
+          },
+          doc: function (id) { return { set: function (b) { return write(function () { data.logs[id] = clone(b); }); } }; }
+        };
+      },
+      doc: function () {
+        return {
+          onSnapshot: function (cb) { setTimeout(function () { cb(snapOf("main", data.settings)); }, 0); return function () {}; },
+          set: function (b) { return write(function () { data.settings = clone(b); }); }
+        };
+      }
+    };
+    var downloads = {
+      save: function (req) {
+        return new Promise(function (res) {
+          var url = URL.createObjectURL(new Blob([req.data], { type: "application/json" }));
+          var a = document.createElement("a"); a.href = url; a.download = req.filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          res({ status: "saved" });
+        });
+      }
+    };
+    return { use: function (name) { return name === "db" ? db : name === "downloads" ? downloads : null; } };
+  }
+  function lastBackupText() {
+    var t = 0; try { t = +localStorage.getItem("rttr-last-backup") || 0; } catch (e) {}
+    if (!t) return "Never backed up";
+    var days = Math.floor((Date.now() - t) / 86400000);
+    return "Last backup " + (days < 1 ? "today" : days === 1 ? "yesterday" : days + " days ago");
+  }
+  function importLog() {
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+    inp.addEventListener("change", function () {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var obj = null; try { obj = JSON.parse(String(rd.result)); } catch (e) {}
+        if (!obj || typeof obj !== "object" || !obj.logs || typeof obj.logs !== "object") { setStatus("That file isn't a Road to the Rim backup."); return; }
+        var ids = Object.keys(obj.logs).filter(function (id) { return obj.logs[id] && typeof obj.logs[id] === "object"; });
+        if (!window.confirm("Restore " + ids.length + " workout" + (ids.length === 1 ? "" : "s") + " and your settings from this backup? Workouts on the same day are replaced; others are kept.")) return;
+        var cur = localLoad();
+        ids.forEach(function (id) { cur.logs[id] = normLog(obj.logs[id]); });
+        if (obj.settings && typeof obj.settings === "object") cur.settings = parseSettings(obj.settings);
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(cur)); } catch (e) { setStatus("Couldn't restore: this phone's storage for the app is full."); return; }
+        location.reload();
+      };
+      rd.readAsText(f);
+    });
+    inp.click();
+  }
+
+  function parseSettings(b) {
+    var d = clone(DEFAULTS);
+    d.reach = num(b.reach); d.vert = num(b.vert);
+    if (Array.isArray(b.vbDays)) {
+      var vb = b.vbDays.filter(function (x) { return typeof x === "number" && x === Math.floor(x) && x >= 0 && x <= 6; });
+      d.vbDays = vb.filter(function (x, i) { return vb.indexOf(x) === i; });
+    }
+    d.start = parseISO(b.start) ? b.start : null;
+    var src = b.times && typeof b.times === "object" ? b.times : DEFAULTS.times;
+    ORDER.forEach(function (k) { var v = src[k]; d.times[k] = typeof v === "string" && /^\d{2}:\d{2}$/.test(v) ? v : ""; });
+    ["remind", "rest", "sound", "vibrate"].forEach(function (k) { d[k] = typeof b[k] === "boolean" ? b[k] : DEFAULTS[k]; });
+    d.unit = b.unit === "lb" ? "lb" : "kg";
+    d.theme = b.theme === "light" || b.theme === "dark" ? b.theme : "system";
+    return d;
+  }
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
