@@ -1750,8 +1750,28 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     if (TM) closeTimer(false); else if (!$("sheet").hidden) closeSheet(); else if (S.wo) closeWorkout();
   });
   function isTextField(t) { return !!t && (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && t.type !== "button" && t.type !== "checkbox")); }
-  document.addEventListener("focusin", function (ev) { if (isTextField(ev.target)) document.body.classList.add("typing"); });
-  document.addEventListener("focusout", function () { setTimeout(function () { if (!isTextField(document.activeElement)) document.body.classList.remove("typing"); }, 60); });
+  // Hide the fixed bars only while the on-screen keyboard is really open. Android's back gesture closes
+  // the keyboard without leaving the field, so focus alone would leave the tab bar hidden for good.
+  var kbBase = 0, kbWidth = 0, kbOpen = false;
+  function kbCheck() {
+    var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, w = window.innerWidth;
+    if (w !== kbWidth) { kbWidth = w; kbBase = 0; }
+    kbBase = Math.max(kbBase, window.innerHeight, h);
+    var open = h < kbBase - 120;
+    var typing = open && isTextField(document.activeElement);
+    if (kbOpen && !open && isTextField(document.activeElement)) { try { document.activeElement.blur(); } catch (e) {} }
+    kbOpen = open;
+    document.body.classList.toggle("typing", typing);
+    // Backup in case a resize event is missed: keep checking while the bars are hidden.
+    clearTimeout(kbPoll);
+    if (typing || open) kbPoll = setTimeout(kbCheck, 500);
+  }
+  var kbPoll = null;
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", kbCheck);
+  window.addEventListener("resize", kbCheck);
+  document.addEventListener("focusin", function () { setTimeout(kbCheck, 350); });
+  document.addEventListener("focusout", function () { setTimeout(kbCheck, 60); });
+  kbCheck();
 
   function refreshAfterData() {
     if (!S.wo) {
