@@ -361,6 +361,75 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
 /* Android: the keyboard lifts fixed bars over the field being typed in, so hide them while typing */
 .typing .tabbar, .typing .toast, .typing .restbar { display: none; }
 
+/* small text-style buttons under cards */
+.linkrow { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.link { background: none; border: 0; padding: 6px 0; font: 600 0.84rem var(--body); color: var(--accent-ink); cursor: pointer; text-decoration: none; }
+.scard.hero .link { color: var(--accent); }
+.scard.skipped { opacity: .7; box-shadow: none; }
+
+/* daily check-in */
+.ci .ci-q { font-weight: 600; font-size: 0.9rem; margin-bottom: -4px; }
+.ci-hint { font-size: 0.74rem; color: var(--muted); margin-top: -6px; }
+.ci-sum { font: 600 0.95rem var(--mono); font-variant-numeric: tabular-nums; }
+.ci-verdict { font-size: 0.88rem; color: var(--muted); }
+.pains { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.pains.ten { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.pains button { height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); font: 700 0.86rem var(--mono); cursor: pointer; padding: 0; min-width: 0; }
+.pains button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.pains button.z-green[aria-pressed="true"] { background: var(--good); color: var(--surface); }
+.pains button.z-amber[aria-pressed="true"] { background: var(--warn); color: var(--surface); }
+.pains button.z-red[aria-pressed="true"] { background: var(--bad); color: var(--surface); }
+.seg.wide3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+.ci-bw { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9rem; font-weight: 600; }
+.cta:disabled { opacity: .4; cursor: default; }
+.zone { font: 700 0.7rem var(--body); letter-spacing: .02em; text-transform: none; padding: 4px 10px; border-radius: 99px; color: var(--surface); }
+.zone.green { background: var(--good); }
+.zone.amber { background: var(--warn); }
+.zone.red { background: var(--bad); }
+.adjnote { font-size: 0.82rem; font-weight: 600; padding: 7px 11px; border-radius: 10px; }
+.adjnote.amber { background: color-mix(in srgb, var(--warn) 22%, transparent); }
+.adjnote.red { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+.rdnote { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); font-size: 0.88rem; border-left: 4px solid var(--good); }
+.rdnote.amber { border-left-color: var(--warn); }
+.rdnote.red { border-left-color: var(--bad); }
+
+/* volleyball */
+.vb-sum { font: 600 0.95rem var(--mono); font-variant-numeric: tabular-nums; }
+.cta.vbcta { background: var(--accent); }
+.chips.tight { gap: 6px; }
+.chips.tight button { padding: 9px 13px; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.minrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.minbox { display: inline-flex; align-items: center; gap: 6px; }
+.minbox .val { width: 72px; }
+
+/* backup nudge */
+.scard.nudge { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--warn); gap: 6px; }
+.scard.nudge p { font-size: 0.88rem; color: var(--muted); }
+
+/* move sheet */
+.sheet .days7 button { height: 58px; display: grid; place-items: center; align-content: center; gap: 2px; border-radius: 14px; }
+.sheet .days7 button small { font: 500 0.6rem var(--mono); color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet .days7 button:disabled { opacity: .35; cursor: default; }
+
+/* workout additions */
+.exc-more { display: grid; gap: 4px; }
+.exc.off { opacity: .72; }
+.offrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 0; font-size: 0.86rem; color: var(--muted); }
+.sugg { font-size: 0.8rem; color: var(--muted); padding: 0 4px; }
+.sugg b { color: var(--accent-ink); font-weight: 700; }
+.t-touch .srow { grid-template-columns: 24px minmax(0, 1fr) 34px 60px 34px 38px; }
+.t-reps .srow { grid-template-columns: 24px minmax(0, 1fr) 76px 38px; }
+.stp { width: 34px; height: 38px; border-radius: 10px; border: 0; background: var(--surface-2); color: var(--ink); font: 700 1.1rem var(--body); cursor: pointer; padding: 0; }
+.srow.done .stp { background: transparent; color: var(--muted); }
+
+/* progress additions */
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.big strong.mid { font-size: 2.4rem; }
+.bar.spike .col i { background: var(--bad); }
+.frow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.val.wide { width: 150px; text-align: center; }
+
 @media (prefers-reduced-motion: no-preference) {
   .wd, .chip, .tabs button, .days7 button, .seg button, .chk, .srow { transition: background-color .15s ease, color .15s ease; }
   .switch::after { transition: transform .18s ease; }
@@ -461,29 +530,29 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
   var SESSIONS = {
     gymA: { title: "Gym A", sub: "Max jumps + heavy strength", where: "Gym", time: "60–70 min", items: [
       { k: "warm", log: "done", rest: 0, n: "Warm-up", d: "10 min", note: WARM },
-      { k: "approach", log: "touch", rest: 75, n: "Max approach jumps", d: ["6 jumps", "8 jumps", "8–10 jumps"], dl: "4 jumps", note: [
+      { k: "approach", j: 1, log: "touch", rest: 75, n: "Max approach jumps", d: ["6 jumps", "8 jumps", "8–10 jumps"], dl: "4 jumps", note: [
         "Touch a target every rep and log the height. Stop if two in a row fall clearly short of your best.",
         "Same rules. Push approach speed a little each week while jumps stay high.",
         "Full speed. Alternate spike and dunk approaches. Dunk a volleyball, then move up the ball ladder." ] },
-      { k: "power", log: ["done", "kgreps", "done"], rest: 120, n: ["Box jump", "Trap bar jump", "Depth jump"], d: ["4×3", "4×3 @ 20–30% max", "4×3 from 30–45 cm"], note: [
+      { k: "power", j: 1, log: ["done", "kgreps", "done"], rest: 120, n: ["Box jump", "Trap bar jump", "Depth jump"], d: ["4×3", "4×3 @ 20–30% max", "4×3 from 30–45 cm"], note: [
         "Box around hip height. Land soft and tall, step down.",
         "Jump as high as you can, reset each rep. Dumbbells work if there's no trap bar.",
         "Step off, rebound straight up as fast and high as you can." ] },
-      { k: "squat", log: "kgreps", rest: 180, n: "Back squat", d: ["3×6 @ RPE 7", "4×4 @ RPE 8", "3×3 @ RPE 8"], note: [
+      { k: "squat", inc: 2.5, log: "kgreps", rest: 180, n: "Back squat", d: ["3×6 @ RPE 7", "4×4 @ RPE 8", "3×3 @ RPE 8"], note: [
         "2–3 min rest. Trap bar deadlift is a fine swap.", "Add 2.5–5 kg a week while reps move fast.", "Every rep fast. Cut a set if bar speed drops." ] },
-      { k: "rdl", log: "kgreps", rest: 120, n: "Romanian deadlift", d: ["3×8", "3×6", "3×5"], note: "Hinge to mid-shin, bar close." },
-      { k: "calf", log: "kgreps", rest: 90, n: "Standing calf raise", d: ["3×10, 2 s pause", "4×8 heavy", "3×6 heavy, fast up"], note: "Machine or Smith. Full stretch at the bottom." },
+      { k: "rdl", inc: 2.5, log: "kgreps", rest: 120, n: "Romanian deadlift", d: ["3×8", "3×6", "3×5"], note: "Hinge to mid-shin, bar close." },
+      { k: "calf", inc: 2.5, log: "kgreps", rest: 90, n: "Standing calf raise", d: ["3×10, 2 s pause", "4×8 heavy", "3×6 heavy, fast up"], note: "Machine or Smith. Full stretch at the bottom." },
       { k: "core", log: "reps", rest: 60, n: ["Pallof press", "Ab wheel", "Ab wheel"], d: ["3×10 / side", "3×8", "3×8"], note: "" }
     ] },
     gymB: { title: "Gym B", sub: "Speed, elastic + single leg", where: "Gym", time: "50–60 min", items: [
       { k: "warm", log: "done", rest: 0, n: "Warm-up", d: "10 min", note: "As Gym A, plus 2 build-up runs over 20 m." },
       { k: "sprint", log: "done", rest: 120, n: "Sprints", d: ["4×10 m", "5×15 m", "4×20 m flying"], note: "Full rest between runs. Sled push 4×15 m if there's no space." },
-      { k: "reactive", log: "done", rest: 90, n: ["Pogos + snap-downs", "Hurdle hops", "Single-leg bounds + hurdle hops"], d: ["3×10 + 3×3", "4×5", "3×4 / leg + 3×5"], note: [
+      { k: "reactive", j: 1, log: "done", rest: 90, n: ["Pogos + snap-downs", "Hurdle hops", "Single-leg bounds + hurdle hops"], d: ["3×10 + 3×3", "4×5", "3×4 / leg + 3×5"], note: [
         "Stiff ankles, bounce off the balls of the feet. Snap-downs: drop fast and freeze.",
         "Low hurdles, 30–50 cm. Minimal ground time.",
         "Bounds for distance, stick each landing. Skip bounds in a three-practice week." ] },
-      { k: "block", log: "touch", rest: 60, n: ["Standing block jump", "Block jump with shuffle", "Block jump with crossover"], d: ["3×3", "3×3 / side", "3×3 / side"], note: "Two-foot take-off, hands up at the net line. Log your best reach each set." },
-      { k: "split", log: "kgreps", rest: 120, n: "Rear-foot-elevated split squat", d: ["3×8 / leg", "4×6 / leg", "3×4 / leg"], note: "Front knee travels over the toes. Control down, drive up." },
+      { k: "block", j: 1, log: "touch", rest: 60, n: ["Standing block jump", "Block jump with shuffle", "Block jump with crossover"], d: ["3×3", "3×3 / side", "3×3 / side"], note: "Two-foot take-off, hands up at the net line. Log your best reach each set." },
+      { k: "split", inc: 2.5, log: "kgreps", rest: 120, n: "Rear-foot-elevated split squat", d: ["3×8 / leg", "4×6 / leg", "3×4 / leg"], note: "Front knee travels over the toes. Control down, drive up." },
       { k: "nordic", log: "reps", rest: 90, n: "Nordic curl", d: ["3×4 assisted", "3×5", "2×5"], note: "Lower as slowly as you can." },
       { k: "spanish", log: "time", rest: 60, n: "Spanish squat hold", d: ["4×45 s", "4×45 s, deeper", "5×30 s + dumbbell"], note: "Band behind the knees, sit back to 70–90° knee bend. Builds and calms the patellar tendon." },
       { k: "tib", log: "reps", rest: 45, n: "Tib raises", d: "2×20", note: "Back on a wall, heels forward, lift the toes." }
@@ -494,7 +563,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       { k: "soleus", log: "time", rest: 45, n: "Bent-knee calf hold", d: ["3×30 s", "3×45 s", "3×45 s + DB"], note: "Knee bent about 45°, up on the toes." },
       { k: "tib", log: "reps", rest: 45, n: "Tib raises", d: "2×20", note: "" },
       { k: "cope", log: "time", rest: 30, n: "Copenhagen plank", d: ["2×20 s / side", "2×30 s / side", "2×30 s / side"], note: "Top leg on a chair or the parallettes." },
-      { k: "pogo", log: "done", rest: 45, n: "Low pogos", d: ["2×20", "3×20", "2×20 + 2×10 single-leg"], note: "Skip on volleyball days." }
+      { k: "pogo", j: 1, log: "done", rest: 45, n: "Low pogos", d: ["2×20", "3×20", "2×20 + 2×10 single-leg"], note: "Skip on volleyball days." }
     ] },
     homeB: { title: "Home B", sub: "Strength + upper body", where: "Home", time: "25 min", items: [
       { k: "bss", log: "kgreps", rest: 90, n: "DB Bulgarian split squat", d: ["3×10 / leg", "3×8 / leg", "2×8 / leg"], note: "3 s down. Keep 2 reps in reserve so the gym stays fresh." },
@@ -503,16 +572,29 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       { k: "dips", log: "reps", rest: 75, n: "Parallette dips or deep push-ups", d: ["3×10", "3×8–12", "3×8–12"], note: "" },
       { k: "legs", log: "reps", rest: 60, n: ["Hanging knee raises", "Hanging leg raises", "Toes-to-bar"], d: ["3×8", "3×8", "3×6"], note: "No swinging." },
       { k: "lsit", log: "time", rest: 60, n: "L-sit", d: ["4×15 s tuck", "4×15 s", "4×10–20 s"], note: "On the parallettes. Push the floor away." }
+    ] },
+    // Stand-in for a gym session when you can't get to the gym. Shares exercise keys so history carries over.
+    homeX: { title: "Home Power", sub: "Gym swap: jumps + dumbbell legs", where: "Home", time: "40 min", items: [
+      { k: "warm", log: "done", rest: 0, n: "Warm-up", d: "8 min", note: WARM },
+      { k: "hjump", j: 1, log: "touch", rest: 75, n: "Max jumps to a target", d: ["6 jumps", "6 jumps", "8 jumps"], dl: "4 jumps", note: "Short approach, reach for a high mark: door frame, ceiling or a branch. Log the height if you can measure it, or just tick it." },
+      { k: "sqjump", j: 1, log: "done", rest: 90, n: "Dumbbell squat jump", d: ["4×3 light", "4×3 @ 2×10–15 kg", "3×3 @ 2×10 kg"], note: "Light dumbbells at your sides. Jump as high as you can, land soft, reset every rep." },
+      { k: "goblet", log: "kgreps", rest: 90, n: "Goblet squat, 3 s down", d: ["4×10", "4×8 + pause", "3×8 + pause"], note: "Heaviest dumbbell at the chest. From week 5, pause 2 s at the bottom." },
+      { k: "bss", log: "kgreps", rest: 90, n: "DB Bulgarian split squat", d: ["3×10 / leg", "3×8 / leg", "3×6 / leg"], note: "Both dumbbells. Control down, drive up." },
+      { k: "slcalf", log: "kgreps", rest: 60, n: "Single-leg calf raise", d: ["3×12 / leg", "3×10 / leg + DB", "3×8 / leg + heavier DB"], note: "Off a step, 3 s down, full stretch." },
+      { k: "nordic", log: "reps", rest: 90, n: "Nordic curl", d: ["3×4 assisted", "3×5", "2×5"], note: "Feet under a sofa or held by a partner. Lower as slowly as you can." }
     ] }
   };
   var ORDER = ["gymA", "gymB", "homeA", "homeB"];
+  var ALLKEYS = ORDER.concat(["homeX"]);
+  var SWAP = { gymA: "homeX", gymB: "homeX" };
+  function timeOf(k) { var t = S.settings.times; return t[k] || (k === "homeX" ? t.gymA || "" : ""); }
   var TARGETS = [{ label: "Touch the rim", h: 305 }, { label: "Grab rim / dunk a volleyball", h: 315 }, { label: "Dunk a basketball", h: 320 }];
   var PBS = [
     { k: "approach", n: "Approach touch", f: "cm" }, { k: "block", n: "Block jump reach", f: "cm" },
     { k: "squat", n: "Back squat", f: "kg" }, { k: "rdl", n: "Romanian deadlift", f: "kg" }, { k: "split", n: "Split squat", f: "kg" },
     { k: "power", n: "Trap bar jump", f: "kg" }, { k: "calf", n: "Calf raise", f: "kg" }, { k: "bss", n: "DB split squat", f: "kg" }, { k: "pull", n: "Weighted pull-up", f: "kg" }
   ];
-  var HEAD = { kgreps: ["KG", "REPS"], reps: ["REPS"], time: ["SEC", ""], touch: ["CM"], done: [] };
+  var HEAD = { kgreps: ["KG", "REPS"], reps: ["REPS"], time: ["SEC", ""], touch: ["", "CM", ""], done: [] };
   function pick(v, i) { return Array.isArray(v) ? v[i] : v; }
 
   // =============== dates ===============
@@ -536,9 +618,9 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     times: { gymA: "18:00", gymB: "11:00", homeA: "17:00", homeB: "18:30" },
     remind: true, rest: true, sound: true, vibrate: true, unit: "kg", theme: "system" };
   var S = {
-    settings: clone(DEFAULTS), logs: {}, db: null, downloads: null, readOnly: false, ready: false,
-    view: "today", selDate: todayISO(), extra: {}, addOpen: false, histMode: "list", histCycle: null,
-    wo: null, woPushed: false, rest: null, openNotes: {}
+    settings: clone(DEFAULTS), logs: {}, days: {}, db: null, downloads: null, readOnly: false, ready: false,
+    view: "today", selDate: todayISO(), addOpen: false, histMode: "list", histCycle: null,
+    wo: null, woPushed: false, rest: null, openNotes: {}, ciEdit: false, ciDraft: null
   };
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -640,29 +722,101 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     planCache = { key: key, val: { days: days, vb: vb, p: p, heavy: heavy } };
     return planCache.val;
   }
+  // A day's plan: the week template, then this week's changes (moved, swapped, added), then anything logged.
+  // from[k] = the day a moved session came from; swapFrom[k2] = the session it replaced; added[k] = added by hand.
   function dayPlan(date) {
-    var ds = iso(date), items = weekPlan().days[dow(date)], vb = false, keys = [], subs = {};
+    var ds = iso(date), items = weekPlan().days[dow(date)], vb = false, keys = [], subs = {}, rec = S.days[ds] || {};
+    var from = {}, swapFrom = {}, added = {};
     items.forEach(function (x) { if (x.k === "vb") vb = true; else if (keys.indexOf(x.k) === -1) { keys.push(x.k); subs[x.k] = x.sub; } });
+    if (rec.move) keys = keys.filter(function (k) { return !rec.move[k]; });
+    var mon = mondayOf(date);
+    for (var i = 0; i < 7; i++) {
+      var od = iso(addDays(mon, i)), r = S.days[od];
+      if (od === ds || !r || !r.move) continue;
+      Object.keys(r.move).forEach(function (k) {
+        if (r.move[k] === ds && keys.indexOf(k) === -1) { keys.push(k); from[k] = od; subs[k] = "Moved from " + DAYS[dow(parseISO(od))]; }
+      });
+    }
+    if (rec.swap) keys = keys.map(function (k) {
+      var k2 = rec.swap[k];
+      if (!k2 || !SESSIONS[k2] || keys.indexOf(k2) !== -1) return k;
+      swapFrom[k2] = k; subs[k2] = "Instead of " + SESSIONS[k].title;
+      return k2;
+    });
     var planned = keys.slice();
     Object.keys(S.logs).forEach(function (id) {
       var l = S.logs[id];
       if (l && l.date === ds && SESSIONS[l.session] && keys.indexOf(l.session) === -1 && (l.finishedAt || anyDone(l))) keys.push(l.session);
     });
-    (S.extra[ds] || []).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
-    return { vb: vb, keys: keys, planned: planned, subs: subs };
+    (rec.add || []).forEach(function (k) { if (keys.indexOf(k) === -1) { keys.push(k); added[k] = true; } });
+    var vbPlanned = vb;
+    if (rec.vb) vb = true;
+    return { vb: vb, vbPlanned: vbPlanned, keys: keys, planned: planned, subs: subs, from: from, swapFrom: swapFrom, added: added };
+  }
+
+  // =============== day records: check-in, volleyball, tests, plan changes ===============
+  function ensureDay(ds) { if (!S.days[ds]) S.days[ds] = { date: ds }; return S.days[ds]; }
+  function skipOf(ds, k) { var r = S.days[ds]; return (r && r.skip && r.skip[k]) || ""; }
+  function stateOf(ds, k, wk) { return skipOf(ds, k) ? "skip" : sessionState(S.logs[logId(ds, k)], k, wk); }
+  function vbLoad(v) { return v ? (v.mins || 0) * (v.rpe || 0) : 0; }
+  // 0 green, 1 amber (jumps halved), 2 red (no jumps). ov = "train as written anyway" for that day.
+  function readiness(ds) {
+    var r = S.days[ds] || {}, why = [], lvl = 0;
+    if (r.ci) {
+      var p = r.ci.pain;
+      if (p != null && p >= 6) { lvl = 2; why.push("pain " + p + "/10"); }
+      else if (p != null && p >= 4) { lvl = 1; why.push("pain " + p + "/10"); }
+      if (r.ci.legs === "heavy") { lvl = Math.max(lvl, 1); why.push("heavy legs"); }
+    }
+    var d = parseISO(ds), y = d ? S.days[iso(addDays(d, -1))] : null;
+    if (y && y.vb && (y.vb.rpe >= 8 || vbLoad(y.vb) >= 600)) { lvl = Math.max(lvl, 1); why.push("hard volleyball yesterday"); }
+    return { lvl: lvl, why: why, ov: !!r.ov };
+  }
+  function adjOf(ds) { if (!ds) return 0; var r = readiness(ds); return r.ov ? 0 : r.lvl; }
+  function clampN(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function normDay(b, ds) {
+    var d = { date: ds }, x;
+    if (!b || typeof b !== "object") return d;
+    if (b.ci && typeof b.ci === "object") {
+      x = num(b.ci.pain);
+      d.ci = { pain: x == null ? null : clampN(Math.round(x), 0, 10), legs: has(["fresh", "ok", "heavy"], b.ci.legs) ? b.ci.legs : "ok", at: num(b.ci.at) || 0 };
+    }
+    x = num(b.bw); if (x != null && x > 30 && x < 250) d.bw = Math.round(x * 10) / 10;
+    if (b.vb && typeof b.vb === "object") {
+      d.vb = { mins: clampN(Math.round(num(b.vb.mins) || 0), 0, 600), rpe: clampN(Math.round(num(b.vb.rpe) || 5), 1, 10), kind: has(["drills", "match", "mixed"], b.vb.kind) ? b.vb.kind : "mixed" };
+    }
+    if (b.test && typeof b.test === "object") {
+      var t = {}, any = false;
+      ["touch", "block", "broad"].forEach(function (f) { var v = num(b.test[f]); if (v != null && v > 0 && v < 500) { t[f] = v; any = true; } });
+      if (any) d.test = t;
+    }
+    function keyMap(o, ok) { var out = {}, n = 0; if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (SESSIONS[k] && ok(o[k])) { out[k] = o[k]; n++; } }); return n ? out : null; }
+    x = keyMap(b.skip, function (v) { return typeof v === "string" && v.length > 0 && v.length < 40; }); if (x) d.skip = x;
+    x = keyMap(b.move, function (v) { return !!parseISO(v); }); if (x) d.move = x;
+    x = keyMap(b.swap, function (v) { return !!SESSIONS[v]; }); if (x) d.swap = x;
+    if (Array.isArray(b.add)) { x = b.add.filter(function (k, i) { return SESSIONS[k] && b.add.indexOf(k) === i; }); if (x.length) d.add = x; }
+    if (b.ov === true) d.ov = true;
+    d.updated = num(b.updated) || 0;
+    return d;
   }
 
   // =============== exercises & sets ===============
-  function ctx(wk) { return { ph: phaseOf(wk), dl: wk > 0 && isDeload(wk) }; }
+  // ds (optional) brings in that day's readiness: amber halves jump work, red drops it.
+  function ctx(wk, ds) { return { ph: phaseOf(wk), dl: wk > 0 && isDeload(wk), adj: adjOf(ds) }; }
   function logType(it, ph) { return pick(it.log, ph); }
   function itemName(it, ph) { return pick(it.n, ph); }
-  function itemDose(it, c) { return it.k === "approach" && c.dl ? it.dl : pick(it.d, c.ph); }
+  function itemDose(it, c) { return it.dl && c.dl ? it.dl : pick(it.d, c.ph); }
   function setCount(it, c) {
-    var d = itemDose(it, c), m = /^(\d+)(?:–\d+)?\s*jumps/.exec(d);
-    if (m) return +m[1];
-    m = /^(\d+)\s*×/.exec(d);
-    var n = m ? +m[1] : 1;
-    return c.dl && it.k !== "approach" ? Math.max(1, Math.ceil(n / 2)) : n;
+    var d = itemDose(it, c), m = /^(\d+)(?:–\d+)?\s*jumps/.exec(d), n;
+    if (m) n = +m[1];
+    else {
+      m = /^(\d+)\s*×/.exec(d);
+      n = m ? +m[1] : 1;
+      if (c.dl) n = Math.max(1, Math.ceil(n / 2));
+    }
+    if (it.j && c.adj === 1) n = Math.max(1, Math.ceil(n / 2));
+    if (it.j && c.adj === 2) n = 0;
+    return n;
   }
   function target(it, ph) {
     var d = pick(it.d, ph), m = /×\s*(\d+)(?:–(\d+))?\s*(s|m)?\b/.exec(d);
@@ -682,10 +836,12 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     Object.keys(l.ex).forEach(function (k) {
       var e = l.ex[k];
       if (!e || typeof e !== "object") { l.ex[k] = { sets: [] }; return; }
-      if (Array.isArray(e.sets)) {
-        l.ex[k] = { sets: e.sets.filter(function (s) { return s && typeof s === "object"; }).map(function (s) {
+      if (Array.isArray(e.sets) || !Array.isArray(e.s)) {
+        var o = { sets: (Array.isArray(e.sets) ? e.sets : []).filter(function (s) { return s && typeof s === "object"; }).map(function (s) {
           return { done: !!s.done, kg: s.kg == null ? "" : String(s.kg), reps: s.reps == null ? "" : String(s.reps), secs: s.secs == null ? "" : String(s.secs), cm: s.cm == null ? "" : String(s.cm) };
         }) };
+        if (typeof e.skip === "string" && e.skip) o.skip = e.skip.slice(0, 40);
+        l.ex[k] = o;
       } else {
         var old = Array.isArray(e.s) ? e.s : [], sets = [];
         for (var i = 0; i < old.length; i++) sets.push({ done: !!old[i], kg: e.kg ? String(e.kg) : "", reps: "", secs: "", cm: i === 0 && e.cm ? String(e.cm) : "" });
@@ -709,10 +865,11 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
   }
   function rowCount(log, it, c) {
     var e = log && log.ex && log.ex[it.k];
+    if (e && e.skip) return 0;
     return Math.max(setCount(it, c), e && e.sets ? e.sets.length : 0);
   }
   function totals(log, k, wk) {
-    var c = ctx(wk), tot = 0, done = 0;
+    var c = ctx(wk, log && log.date), tot = 0, done = 0;
     SESSIONS[k].items.forEach(function (it) {
       var n = rowCount(log, it, c); tot += n;
       var e = log && log.ex && log.ex[it.k];
@@ -727,7 +884,8 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     return t.done > 0 ? "part" : "new";
   }
   function dayStatus(date) {
-    var p = dayPlan(date), ds = iso(date), wk = weekOf(date), states = p.keys.map(function (k) { return sessionState(S.logs[logId(ds, k)], k, wk); });
+    var p = dayPlan(date), ds = iso(date), wk = weekOf(date);
+    var states = p.keys.map(function (k) { return stateOf(ds, k, wk); }).filter(function (s) { return s !== "skip"; });
     if (!states.length) return p.vb ? "vbonly" : "rest";
     if (states.every(function (s) { return s === "done"; })) return "done";
     if (states.some(function (s) { return s !== "new"; })) return "part";
@@ -740,7 +898,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       if (!l || typeof l.date !== "string" || !(l.date < ds)) return;
       var e = l.ex && l.ex[ek];
       if (!e || !e.sets || !e.sets.some(function (s) { return s.done; })) return;
-      if (!best || l.date > best.date) best = { date: l.date, sets: e.sets };
+      if (!best || l.date > best.date) best = { date: l.date, sets: e.sets, week: typeof l.week === "number" ? l.week : weekOf(parseISO(l.date)) };
     });
     return best;
   }
@@ -785,10 +943,11 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     delete timers[id];
     if (!S.db || S.readOnly) return;
     if (inflight[id]) { again[id] = true; return; }
-    var body = id === "__settings" ? S.settings : S.logs[id];
+    var isDay = id.indexOf("day:") === 0;
+    var body = id === "__settings" ? S.settings : isDay ? S.days[id.slice(4)] : S.logs[id];
     if (!body) return;
     inflight[id] = true;
-    var ref = id === "__settings" ? S.db.doc("settings/main") : S.db.collection("logs").doc(id);
+    var ref = id === "__settings" ? S.db.doc("settings/main") : isDay ? S.db.collection("days").doc(id.slice(4)) : S.db.collection("logs").doc(id);
     ref.set(clone(body)).then(function () { if (!S.readOnly) setStatus(""); }, function (e) {
       if (e && e.code === "unavailable" && !again[id]) again[id] = true; else writeErr(e);
     }).then(function () {
@@ -803,6 +962,12 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     S.logs[id].updated = Date.now();
     if (!S.db) { setStatus("Saving is off in this view, so workouts last only until you close the app."); return; }
     if (!S.readOnly) scheduleSave(id);
+  }
+  function touchDay(ds) {
+    if (!S.days[ds]) return;
+    S.days[ds].updated = Date.now();
+    if (!S.db) { setStatus("Saving is off in this view, so changes last only until you close the app."); return; }
+    if (!S.readOnly) scheduleSave("day:" + ds);
   }
   function saveSettings() {
     planCache.key = null;
@@ -916,16 +1081,18 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
 
     weekNotes(wk).forEach(function (n) { box.appendChild(el("p", "note", n)); });
 
+    if (ds === tdy && backupDue()) box.appendChild(backupCard());
+
     var stack = el("div", "stack");
     var p = dayPlan(sel);
-    p.keys.forEach(function (k, i) { stack.appendChild(sessionCard(ds, k, wk, i === 0, p.subs[k], p.planned.indexOf(k) === -1)); });
-    if (p.vb) {
-      var vbc = el("article", "scard vb");
-      var kk = el("div", "kicker"); kk.appendChild(el("span", null, "Volleyball")); vbc.appendChild(kk);
-      vbc.appendChild(el("h2", null, "Practice"));
-      vbc.appendChild(el("p", null, p.keys.indexOf("homeA") !== -1 ? "Do Home A before you go: it primes your knees and calves. No pogos today; practice is your jumping." : "Practice is your jumping today. Keep the gym light."));
-      stack.appendChild(vbc);
-    }
+    if (ds <= tdy && (ds === tdy || (S.days[ds] && S.days[ds].ci))) stack.appendChild(checkinCard(ds));
+    var heroDone = false;
+    p.keys.forEach(function (k) {
+      var hero = !heroDone && !skipOf(ds, k);
+      if (hero) heroDone = true;
+      stack.appendChild(sessionCard(ds, k, wk, hero, p));
+    });
+    if (p.vb) stack.appendChild(vbCard(ds, p));
     if (!p.keys.length && !p.vb) {
       var rc = el("div", "empty");
       rc.appendChild(el("b", null, "Rest day"));
@@ -934,38 +1101,193 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     }
     box.appendChild(stack);
 
-    // add session
-    var others = ORDER.filter(function (k) { return p.keys.indexOf(k) === -1; });
-    if (others.length) {
-      var chips = el("div", "chips");
-      var add = btn("chip add", S.addOpen ? "Cancel" : "+ Add a session", function () { S.addOpen = !S.addOpen; renderToday(); });
-      add.setAttribute("aria-expanded", String(S.addOpen));
-      chips.appendChild(add);
-      if (S.addOpen) others.forEach(function (k) {
+    // add a session (or a volleyball session) to this day
+    var others = ALLKEYS.filter(function (k) { return p.keys.indexOf(k) === -1; });
+    var chips = el("div", "chips");
+    var add = btn("chip add", S.addOpen ? "Cancel" : "+ Add", function () { S.addOpen = !S.addOpen; renderToday(); });
+    add.setAttribute("aria-expanded", String(S.addOpen));
+    chips.appendChild(add);
+    if (S.addOpen) {
+      others.forEach(function (k) {
         var c = btn("chip", SESSIONS[k].title, function () {
-          S.extra[ds] = (S.extra[ds] || []).concat([k]); S.addOpen = false; renderToday();
+          var r = ensureDay(ds); r.add = (r.add || []).concat([k]); touchDay(ds); S.addOpen = false; renderToday();
         });
         c.appendChild(el("small", null, SESSIONS[k].time));
         chips.appendChild(c);
       });
-      box.appendChild(chips);
+      if (!(S.days[ds] && S.days[ds].vb) && ds <= tdy) {
+        var vc = btn("chip", "Volleyball", function () { S.addOpen = false; openVbSheet(ds); });
+        vc.appendChild(el("small", null, "log it"));
+        chips.appendChild(vc);
+      }
     }
+    box.appendChild(chips);
 
     box.appendChild(weekCard(mon));
   }
 
-  function sessionCard(ds, k, wk, hero, sub, extra) {
-    var sess = SESSIONS[k], c = ctx(wk), id = logId(ds, k), log = S.logs[id], st = sessionState(log, k, wk), t = totals(log, k, wk);
-    var card = el("article", "scard" + (hero ? " hero" : ""));
+  // ---------- daily check-in ----------
+  var LEGS = [["fresh", "Fresh"], ["ok", "OK"], ["heavy", "Heavy"]];
+  function zoneOf(p) { return p == null ? "" : p >= 6 ? "red" : p >= 4 ? "amber" : "green"; }
+  function verdict(ds) {
+    var r = readiness(ds);
+    if (r.ov && r.lvl) return { cls: "green", t: "Training as written (you overrode the " + (r.lvl === 2 ? "red" : "amber") + " flag)." };
+    if (r.lvl === 2) return { cls: "red", t: "No jumps today (" + r.why.join(", ") + "). Lift what's pain-free and do Home A's holds." };
+    if (r.lvl === 1) return { cls: "amber", t: "Jumps and plyos halved today (" + r.why.join(", ") + "). Lifting stays as written." };
+    return { cls: "green", t: "All clear: train as written." };
+  }
+  function chipRow(cls, opts, cur, onPick) {
+    var row = el("div", cls);
+    opts.forEach(function (o) {
+      var b = btn(null, o[1], function () {
+        Array.prototype.forEach.call(row.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); onPick(o[0]);
+      });
+      b.setAttribute("aria-pressed", String(cur === o[0]));
+      if (o[2]) b.className = o[2];
+      row.appendChild(b);
+    });
+    return row;
+  }
+  function checkinCard(ds) {
+    var r = S.days[ds], ci = r && r.ci, card = el("section", "scard ci"); card.id = "ciCard";
+    var kick = el("div", "kicker"); kick.appendChild(el("span", null, "Daily check-in"));
+    card.appendChild(kick);
+    if (ci && !S.ciEdit) {
+      var v = verdict(ds), rd = readiness(ds);
+      kick.appendChild(el("span", "zone " + (rd.ov ? "green" : ["green", "amber", "red"][rd.lvl]), rd.ov ? "Override" : ["Green", "Amber", "Red"][rd.lvl]));
+      var bits = ["Pain " + (ci.pain == null ? "–" : ci.pain) + "/10", "Legs " + (ci.legs === "ok" ? "OK" : ci.legs)];
+      if (r.bw) bits.push(kgOut(r.bw) + " " + unit());
+      card.appendChild(el("p", "ci-sum", bits.join(" · ")));
+      card.appendChild(el("p", "ci-verdict", v.t));
+      var acts = el("div", "linkrow");
+      acts.appendChild(btn("link", "Edit", function () { S.ciEdit = true; S.ciDraft = { pain: ci.pain, legs: ci.legs, bw: r.bw ? kgOut(r.bw) : "" }; refreshCi(ds); }));
+      if (rd.lvl) acts.appendChild(btn("link", rd.ov ? "Use the " + (rd.lvl === 2 ? "red" : "amber") + " plan" : "Train as written anyway", function () {
+        var x = ensureDay(ds); if (x.ov) delete x.ov; else x.ov = true; touchDay(ds); renderToday();
+      }));
+      card.appendChild(acts);
+      return card;
+    }
+    if (!S.ciDraft || S.ciDraft.ds !== ds) S.ciDraft = { ds: ds, pain: ci ? ci.pain : null, legs: ci ? ci.legs : "ok", bw: r && r.bw ? kgOut(r.bw) : "" };
+    S.ciDraft.ds = ds;
+    var dr = S.ciDraft;
+    card.appendChild(el("p", "ci-q", "Knee or Achilles pain right now"));
+    var pains = [];
+    for (var i = 0; i <= 10; i++) pains.push([i, String(i), "z-" + zoneOf(i)]);
+    card.appendChild(chipRow("pains", pains, dr.pain, function (v) { dr.pain = v; save.disabled = false; }));
+    card.appendChild(el("p", "ci-hint", "0–3 fine · 4–5 jumps halved · 6+ no jumps today"));
+    card.appendChild(el("p", "ci-q", "Legs feel"));
+    var seg = chipRow("seg wide3", LEGS, dr.legs, function (v) { dr.legs = v; });
+    card.appendChild(seg);
+    var bwRow = el("label", "ci-bw");
+    bwRow.appendChild(el("span", null, "Bodyweight (optional)"));
+    var bw = el("input", "val"); bw.type = "text"; bw.inputMode = "decimal"; bw.placeholder = unit(); bw.value = dr.bw || "";
+    bw.addEventListener("input", function () { dr.bw = bw.value; });
+    bwRow.appendChild(bw);
+    card.appendChild(bwRow);
+    var save = btn("cta", "Save check-in", function () {
+      if (dr.pain == null) return;
+      var x = ensureDay(ds);
+      x.ci = { pain: dr.pain, legs: dr.legs || "ok", at: Date.now() };
+      var b = num(kgIn(dr.bw)); if (b != null && b > 30 && b < 250) x.bw = Math.round(b * 10) / 10;
+      touchDay(ds); S.ciEdit = false; S.ciDraft = null;
+      renderToday();
+    });
+    save.disabled = dr.pain == null;
+    card.appendChild(save);
+    if (ci) card.appendChild(btn("link", "Cancel", function () { S.ciEdit = false; S.ciDraft = null; refreshCi(ds); }));
+    return card;
+  }
+  function refreshCi(ds) { var o = $("ciCard"); if (o) o.parentNode.replaceChild(checkinCard(ds), o); }
+
+  // ---------- volleyball ----------
+  var VB_KINDS = [["drills", "Drills"], ["mixed", "Mixed"], ["match", "Match"]];
+  function vbKindLabel(k) { for (var i = 0; i < VB_KINDS.length; i++) if (VB_KINDS[i][0] === k) return VB_KINDS[i][1]; return "Mixed"; }
+  function vbCard(ds, p) {
+    var r = S.days[ds], v = r && r.vb, c = el("article", "scard vb");
+    var kk = el("div", "kicker"); kk.appendChild(el("span", null, "Volleyball")); c.appendChild(kk);
+    c.appendChild(el("h2", null, v && v.kind === "match" ? "Match" : "Practice"));
+    if (v) {
+      c.appendChild(el("p", "vb-sum", v.mins + " min · effort " + v.rpe + "/10 · " + vbKindLabel(v.kind)));
+      var hard = v.rpe >= 8 || vbLoad(v) >= 600;
+      c.appendChild(el("p", null, hard ? "Hard session logged. Tomorrow's jumps are halved automatically." : "Logged. It counts toward this week's jump load."));
+      var row = el("div", "linkrow"); row.appendChild(btn("link", "Edit", function () { openVbSheet(ds); })); c.appendChild(row);
+    } else {
+      c.appendChild(el("p", null, p.keys.indexOf("homeA") !== -1 ? "Do Home A before you go: it primes your knees and calves. No pogos today; practice is your jumping." : "Practice is your jumping today. Keep the gym light."));
+      if (ds <= todayISO()) c.appendChild(btn("cta vbcta", "Log practice", function () { openVbSheet(ds); }));
+    }
+    return c;
+  }
+  function openVbSheet(ds) {
+    var r = S.days[ds], v = r && r.vb, dr = { mins: v ? v.mins : 90, rpe: v ? v.rpe : null, kind: v ? v.kind : "mixed" };
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", fmt(parseISO(ds), { weekday: "long", day: "numeric", month: "short" })));
+    body.appendChild(el("p", "ci-q", "How long"));
+    var mins = el("input", "val"); mins.type = "text"; mins.inputMode = "numeric"; mins.value = String(dr.mins);
+    var minRow = chipRow("chips tight", [[60, "60"], [90, "90"], [120, "120"], [150, "150"]], dr.mins, function (x) { dr.mins = x; mins.value = String(x); });
+    var mr = el("div", "minrow"); mr.appendChild(minRow);
+    mins.addEventListener("input", function () { dr.mins = num(mins.value) || 0; Array.prototype.forEach.call(minRow.children, function (b) { b.setAttribute("aria-pressed", String(b.textContent === mins.value.trim())); }); });
+    var ml = el("label", "minbox"); ml.appendChild(mins); ml.appendChild(el("span", "muted", "min")); mr.appendChild(ml);
+    body.appendChild(mr);
+    body.appendChild(el("p", "ci-q", "How hard (1 easy – 10 max)"));
+    var rp = []; for (var i = 1; i <= 10; i++) rp.push([i, String(i)]);
+    body.appendChild(chipRow("pains ten", rp, dr.rpe, function (x) { dr.rpe = x; }));
+    body.appendChild(el("p", "ci-q", "Type"));
+    body.appendChild(chipRow("seg wide3", VB_KINDS, dr.kind, function (x) { dr.kind = x; }));
+    var actions = [{ label: "Save", onClick: function () {
+      if (!dr.rpe) { setStatus("Pick how hard it was (1–10) to save."); return; }
+      setStatus("");
+      var x = ensureDay(ds); x.vb = { mins: clampN(Math.round(dr.mins || 0), 0, 600), rpe: dr.rpe, kind: dr.kind };
+      touchDay(ds); closeSheet(); renderView();
+    } }];
+    if (v) actions.push({ label: "Remove", ghost: true, onClick: function () { delete S.days[ds].vb; touchDay(ds); closeSheet(); renderView(); } });
+    openSheet(v ? "Edit volleyball" : "Log volleyball", body, actions);
+  }
+
+  // ---------- backup nudge (phone install only) ----------
+  function lsNum(k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
+  function backupDue() {
+    if (!S.local) return false;
+    var n = Object.keys(S.logs).filter(function (id) { return anyDone(S.logs[id]); }).length;
+    if (n < 3) return false;
+    if (lsNum("rttr-backup-snooze") > Date.now()) return false;
+    return Date.now() - lsNum("rttr-last-backup") > 14 * 864e5;
+  }
+  function backupCard() {
+    var c = el("section", "scard nudge");
+    c.appendChild(el("b", null, "Back up your log"));
+    c.appendChild(el("p", null, "Your workouts are stored only on this phone. " + lastBackupText() + "."));
+    var row = el("div", "linkrow");
+    row.appendChild(btn("btn-sm", "Back up now", exportLog));
+    row.appendChild(btn("link", "Later", function () { try { localStorage.setItem("rttr-backup-snooze", String(Date.now() + 3 * 864e5)); } catch (e) {} renderToday(); }));
+    c.appendChild(row);
+    return c;
+  }
+
+  function sessionCard(ds, k, wk, hero, p) {
+    var sess = SESSIONS[k], c = ctx(wk, ds), id = logId(ds, k), log = S.logs[id], st = sessionState(log, k, wk), t = totals(log, k, wk);
+    var sub = p.subs[k], extra = p.planned.indexOf(k) === -1, skipped = skipOf(ds, k);
+    var card = el("article", "scard" + (hero ? " hero" : "") + (skipped ? " skipped" : ""));
     var kick = el("div", "kicker");
     kick.appendChild(el("span", null, sess.where + " · " + sess.time));
-    if (sub) kick.appendChild(el("span", "badge", sub));
+    if (skipped) kick.appendChild(el("span", "badge", "Skipped"));
+    else if (sub) kick.appendChild(el("span", "badge", sub));
     else if (extra) kick.appendChild(el("span", "badge", "Extra"));
     else if (c.dl) kick.appendChild(el("span", "badge", "Deload"));
     card.appendChild(kick);
     card.appendChild(el("h2", null, sess.title));
     card.appendChild(el("p", "sub", sess.sub));
+    if (skipped) {
+      card.appendChild(el("p", "preview", "Skipped: " + skipped.toLowerCase() + "."));
+      var ur = el("div", "linkrow");
+      ur.appendChild(btn("link", "Undo skip", function () { var r = S.days[ds]; if (r && r.skip) { delete r.skip[k]; if (!Object.keys(r.skip).length) delete r.skip; } touchDay(ds); renderToday(); }));
+      card.appendChild(ur);
+      return card;
+    }
     card.appendChild(el("p", "preview", sess.items.filter(function (it) { return it.k !== "warm"; }).map(function (it) { return itemName(it, c.ph); }).join(" · ")));
+    if (c.adj && sess.items.some(function (it) { return it.j; }) && st !== "done") {
+      card.appendChild(el("p", "adjnote " + (c.adj === 2 ? "red" : "amber"), c.adj === 2 ? "No jumps today: lifting and holds only." : "Jumps halved today."));
+    }
     if (st !== "new") {
       var pr = el("div", "progress" + (st === "done" ? " full" : "")); var bi = el("i"); bi.style.width = (t.tot ? Math.round(t.done / t.tot * 100) : 0) + "%"; pr.appendChild(bi);
       card.appendChild(pr);
@@ -979,7 +1301,61 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     if (st !== "done") cta.appendChild(icon("play"));
     cta.appendChild(document.createTextNode(label));
     card.appendChild(cta);
+    if (st === "new") {
+      var acts = el("div", "linkrow");
+      if (p.added[k]) acts.appendChild(btn("link", "Remove", function () {
+        var r = S.days[ds]; if (r && r.add) { r.add = r.add.filter(function (x) { return x !== k; }); if (!r.add.length) delete r.add; } touchDay(ds); renderToday();
+      }));
+      else if (p.swapFrom[k]) acts.appendChild(btn("link", "Back to " + SESSIONS[p.swapFrom[k]].title, function () {
+        var r = S.days[ds]; if (r && r.swap) { delete r.swap[p.swapFrom[k]]; if (!Object.keys(r.swap).length) delete r.swap; } touchDay(ds); renderToday();
+      }));
+      else if (!extra) {
+        acts.appendChild(btn("link", "Move", function () { openMoveSheet(ds, k, p); }));
+        if (SWAP[k] && p.keys.indexOf(SWAP[k]) === -1) acts.appendChild(btn("link", "Do at home", function () {
+          var r = ensureDay(ds); r.swap = r.swap || {}; r.swap[k] = SWAP[k]; touchDay(ds); renderToday();
+        }));
+      }
+      if (!p.added[k]) acts.appendChild(btn("link", "Skip", function () { openSkipSheet(ds, k); }));
+      card.appendChild(acts);
+    }
     return card;
+  }
+  var SKIP_REASONS = ["Sick", "Sore or in pain", "Travelling", "Busy", "Other"];
+  function openSkipSheet(ds, k) {
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", "Skipped sessions don't count as missed. The rest of the week stays as planned."));
+    var row = el("div", "chips");
+    SKIP_REASONS.forEach(function (why) {
+      row.appendChild(btn("chip", why, function () {
+        var r = ensureDay(ds); r.skip = r.skip || {}; r.skip[k] = why; touchDay(ds); closeSheet(); renderToday();
+      }));
+    });
+    body.appendChild(row);
+    openSheet("Skip " + SESSIONS[k].title + "?", body);
+  }
+  function openMoveSheet(ds, k, p) {
+    var origin = p.from[k] || ds, date = parseISO(ds), mon = mondayOf(date);
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", "Pick a day this week. Keep a day between hard sessions if you can."));
+    var grid = el("div", "days7");
+    for (var i = 0; i < 7; i++) {
+      (function (d) {
+        var dsx = iso(d), dp = dayPlan(d);
+        var b = btn(null, DAYS[i], function () {
+          var r = ensureDay(origin); r.move = r.move || {};
+          if (dsx === origin) delete r.move[k]; else r.move[k] = dsx;
+          if (!Object.keys(r.move).length) delete r.move;
+          touchDay(origin); closeSheet(); S.selDate = dsx; renderToday();
+        });
+        b.disabled = dsx === ds || dp.keys.indexOf(k) !== -1;
+        var hint = dp.vbPlanned ? "VB" : dp.keys.length ? dp.keys.map(function (x) { return SESSIONS[x].title.replace("Gym ", "G").replace("Home ", "H").replace("H Power", "HP"); }).join("+") : "rest";
+        b.appendChild(el("small", null, hint));
+        b.setAttribute("aria-label", fmt(d, { weekday: "long" }) + ": " + hint);
+        grid.appendChild(b);
+      })(addDays(mon, i));
+    }
+    body.appendChild(grid);
+    openSheet("Move " + SESSIONS[k].title, body);
   }
 
   function weekCard(mon) {
@@ -989,14 +1365,15 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     for (var d = 0; d < 7; d++) {
       var date = addDays(mon, d), ds = iso(date), wk = weekOf(date), p = dayPlan(date);
       p.keys.forEach(function (k) {
-        var st = sessionState(S.logs[logId(ds, k)], k, wk);
-        total++; if (st === "done") done++;
+        var st = stateOf(ds, k, wk);
+        if (st !== "skip") total++;
+        if (st === "done") done++;
         var li = el("li");
         var b = btn(null, null, (function (dsx) { return function () { S.selDate = dsx; S.addOpen = false; renderToday(); window.scrollTo(0, 0); }; })(ds));
         b.appendChild(el("span", "d", DAYS[d]));
         var t = el("span", null, SESSIONS[k].title + " · " + SESSIONS[k].sub);
         b.appendChild(t);
-        b.appendChild(el("span", "st " + (st === "new" ? "" : st), st === "done" ? "Done" : st === "part" ? "Started" : ds < todayISO() ? "Missed" : "To do"));
+        b.appendChild(el("span", "st " + (st === "new" ? "" : st), st === "done" ? "Done" : st === "part" ? "Started" : st === "skip" ? "Skipped" : ds < todayISO() ? "Missed" : "To do"));
         li.appendChild(b); list.appendChild(li);
       });
     }
@@ -1021,9 +1398,23 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     document.body.classList.add("wo-open");
     $("workout").scrollTop = 0;
     if (location.hash !== "#workout") { S.woPushed = true; location.hash = "workout"; }
-    paintRest(); checkDue();
+    paintRest(); checkDue(); woLockOn();
   }
+  // Keep the screen on for the whole workout (Android drops the lock when the app is hidden; re-taken on return).
+  var woLock = null;
+  function woLockOn() {
+    try {
+      if (!navigator.wakeLock || woLock || document.hidden) return;
+      navigator.wakeLock.request("screen").then(function (l) {
+        if (!S.wo) { l.release(); return; }
+        woLock = l; l.addEventListener("release", function () { if (woLock === l) woLock = null; });
+      }, function () {});
+    } catch (e) {}
+  }
+  function woLockOff() { try { if (woLock) woLock.release(); } catch (e) {} woLock = null; }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && S.wo) woLockOn(); });
   function closeWorkoutUI() {
+    woLockOff();
     S.wo = null;
     $("workout").hidden = true;
     document.body.classList.remove("wo-open");
@@ -1037,7 +1428,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     } else closeWorkoutUI();
   }
   function renderWorkout() {
-    var w = S.wo, sess = SESSIONS[w.k], c = ctx(w.wk), box = $("workout");
+    var w = S.wo, sess = SESSIONS[w.k], c = ctx(w.wk, w.ds), box = $("workout");
     box.innerHTML = "";
     var head = el("header", "wo-head"), bar = el("div", "wo-bar");
     var mn = btn("iconbtn", null, closeWorkout, "Minimise workout"); mn.appendChild(icon("down"));
@@ -1054,10 +1445,29 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     body.appendChild(el("p", "wo-sub", fmt(parseISO(w.ds), { weekday: "long", day: "numeric", month: "short" }) + " · " + sess.sub + " · " + shortLabel(w.wk)));
     weekNotes(w.wk).forEach(function (n) { if (w.wk >= 0) body.appendChild(el("p", "note", n)); });
     var p = dayPlan(parseISO(w.ds));
-    if (p.subs[w.k]) body.appendChild(el("p", "note", "Heavy volleyball week: " + p.subs[w.k].toLowerCase() + "."));
+    var sb = p.subs[w.k];
+    if (sb) body.appendChild(el("p", "note", /^(Moved|Instead)/.test(sb) ? sb + "." : "Heavy volleyball week: " + sb.toLowerCase() + "."));
+    var rd = readiness(w.ds);
+    if (rd.lvl && sess.items.some(function (it) { return it.j; })) {
+      var rb = el("div", "rdnote " + (rd.ov ? "" : rd.lvl === 2 ? "red" : "amber"));
+      rb.appendChild(el("p", null, rd.ov ? "Training as written today, despite " + rd.why.join(", ") + "." :
+        rd.lvl === 2 ? "No jumps today (" + rd.why.join(", ") + "). Jump exercises are switched off; lift what's pain-free." :
+        "Jumps and plyos are halved today (" + rd.why.join(", ") + ")."));
+      var rr = el("div", "linkrow");
+      rr.appendChild(btn("link", rd.ov ? "Use the lighter plan" : "Train as written anyway", function () {
+        var x = ensureDay(w.ds); if (x.ov) delete x.ov; else x.ov = true; touchDay(w.ds); renderWorkout(); paintWoProgress();
+      }));
+      if (rd.lvl === 2 && !rd.ov && p.keys.indexOf("homeA") === -1 && w.k !== "homeA") rr.appendChild(btn("link", "Add Home A holds today", function () {
+        var x = ensureDay(w.ds); x.add = (x.add || []).concat(["homeA"]); touchDay(w.ds); rr.lastChild.remove(); setStatus("Home A added to today.");
+      }));
+      rb.appendChild(rr);
+      body.appendChild(rb);
+    } else if (!(S.days[w.ds] && S.days[w.ds].ci) && w.ds === todayISO() && sess.items.some(function (it) { return it.j; })) {
+      body.appendChild(el("p", "note", "Tip: do today's check-in first, so jump work matches how your knees feel."));
+    }
     sess.items.forEach(function (it) { body.appendChild(exerciseCard(it)); });
     var ta = el("textarea", "notes");
-    ta.id = "woNotes"; ta.placeholder = "Notes: knee pain 0–10, how the jumps felt…"; ta.setAttribute("aria-label", "Workout notes");
+    ta.id = "woNotes"; ta.placeholder = "Notes: how the jumps felt, what to change next time…"; ta.setAttribute("aria-label", "Workout notes");
     ta.value = (log && log.notes) || "";
     ta.addEventListener("input", function () { var l = ensureLog(w.ds, w.k, w.wk); l.notes = ta.value; touchLog(w.id); });
     body.appendChild(ta);
@@ -1066,21 +1476,52 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     paintWoProgress(); tickClock();
   }
   function exerciseCard(it) {
-    var w = S.wo, c = ctx(w.wk), type = logType(it, c.ph), log = S.logs[w.id], rows = rowCount(log, it, c), tg = target(it, c.ph);
+    var w = S.wo, c = ctx(w.wk, w.ds), type = logType(it, c.ph), log = S.logs[w.id], rows = rowCount(log, it, c), tg = target(it, c.ph);
     var card = el("article", "exc"); card.id = "exc-" + it.k;
     var top = el("div", "exc-top");
     var nm = btn("exc-name", itemName(it, c.ph));
     top.appendChild(nm);
-    top.appendChild(el("span", "dose", (c.dl && it.k !== "approach" ? setCount(it, c) + " sets · " : "") + itemDose(it, c)));
+    var base = setCount(it, { ph: c.ph, dl: false, adj: 0 }), now = setCount(it, c), jumpsDose = /jumps/.test(itemDose(it, c));
+    top.appendChild(el("span", "dose", now === 0 && base > 0 ? "Off today" : (now !== base && !jumpsDose ? now + " sets · " : "") + (now !== base && jumpsDose ? now + " jumps" : itemDose(it, c))));
     card.appendChild(top);
-    var noteKey = w.k + ":" + it.k, note = el("p", "exc-note", pick(it.note, c.ph) || "No extra notes. Rest about " + (it.rest || 60) + " s between sets.");
+    var noteKey = w.k + ":" + it.k, note = el("div", "exc-more");
+    note.appendChild(el("p", "exc-note", pick(it.note, c.ph) || "No extra notes. Rest about " + (it.rest || 60) + " s between sets."));
+    var links = el("div", "linkrow");
+    var demo = el("a", "link", "Watch a demo ↗");
+    demo.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(itemName(it, c.ph) + " exercise how to");
+    demo.target = "_blank"; demo.rel = "noopener";
+    links.appendChild(demo);
+    if (type !== "done") links.appendChild(btn("link", "History", function () { openExHistory(it, c); }));
+    var exSkip = log && log.ex && log.ex[it.k] && log.ex[it.k].skip;
+    if (!exSkip && it.k !== "warm") links.appendChild(btn("link", "Skip exercise", function () { openSkipEx(it); }));
+    note.appendChild(links);
     note.hidden = !S.openNotes[noteKey];
     nm.setAttribute("aria-expanded", String(!note.hidden));
     nm.addEventListener("click", function () { note.hidden = !note.hidden; S.openNotes[noteKey] = !note.hidden; nm.setAttribute("aria-expanded", String(!note.hidden)); });
     card.appendChild(note);
+    if (exSkip) {
+      card.classList.add("off");
+      var sk = el("div", "offrow"); sk.appendChild(el("span", null, "Skipped · " + exSkip.toLowerCase()));
+      sk.appendChild(btn("link", "Undo", function () { delete log.ex[it.k].skip; touchLog(w.id); refreshCard(it); paintWoProgress(); }));
+      card.appendChild(sk);
+      return card;
+    }
+    if (rows === 0) {
+      card.classList.add("off");
+      var off = el("div", "offrow"); off.appendChild(el("span", null, "Off today: no jumps on a red day."));
+      card.appendChild(off);
+      return card;
+    }
     if (cycleOf(w.wk) > 1 && (type === "kgreps" || type === "touch")) {
       var f = type === "touch" ? "cm" : "kg", lc = lastCycleBest(w.ds, it.k, f);
       if (lc != null) card.appendChild(el("p", "lastc", "Same week last cycle: best " + (f === "kg" ? kgOut(lc) + " " + unit() : lc + " cm")));
+    }
+    var sug = suggestKg(w.ds, it, c);
+    if (sug) {
+      var sg = el("p", "sugg");
+      sg.appendChild(el("b", null, "Today " + kgOut(sug.kg) + " " + unit()));
+      sg.appendChild(document.createTextNode(" · " + sug.why));
+      card.appendChild(sg);
     }
     var table = el("div", "sets t-" + type);
     var hr = el("div", "srow shead");
@@ -1090,7 +1531,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     hr.appendChild(el("span", null, ""));
     table.appendChild(hr);
     var prev = prevSets(w.ds, it.k);
-    for (var i = 0; i < rows; i++) table.appendChild(setRow(it, type, i, prev ? prev.sets[i] : null, tg));
+    for (var i = 0; i < rows; i++) table.appendChild(setRow(it, type, i, prev ? prev.sets[i] : null, tg, sug));
     card.appendChild(table);
     card.appendChild(btn("addset", "+ Add set", function () {
       setFor(w.ds, w.k, w.wk, it.k, rows); touchLog(w.id); refreshCard(it); paintWoProgress();
@@ -1098,8 +1539,8 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     return card;
   }
   function refreshCard(it) { var old = $("exc-" + it.k); if (old) old.parentNode.replaceChild(exerciseCard(it), old); }
-  function setRow(it, type, i, prev, tg) {
-    var w = S.wo, c = ctx(w.wk), s = getSet(w.id, it.k, i), row = el("div", "srow" + (s && s.done ? " done" : ""));
+  function setRow(it, type, i, prev, tg, sug) {
+    var w = S.wo, c = ctx(w.wk, w.ds), s = getSet(w.id, it.k, i), row = el("div", "srow" + (s && s.done ? " done" : ""));
     var name = itemName(it, c.ph);
     row.appendChild(el("span", "sn", String(i + 1)));
     row.appendChild(el("span", "prev", type === "done" ? (prev && prev.done ? "✓ last time" : tg.dist || (tg.reps ? tg.reps + " reps" : itemDose(it, c))) : prevText(type, prev)));
@@ -1117,7 +1558,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       return x;
     }
     if (type === "kgreps") {
-      field("kg", prev && prev.done && prev.kg ? kgOut(prev.kg) : "", "decimal", "weight in " + unit());
+      field("kg", sug ? kgOut(sug.kg) : prev && prev.done && prev.kg ? kgOut(prev.kg) : "", "decimal", "weight in " + unit());
       field("reps", prev && prev.done && prev.reps ? prev.reps : (tg.reps ? String(tg.reps) : ""), "numeric", "reps");
     } else if (type === "reps") {
       field("reps", prev && prev.done && prev.reps ? prev.reps : (tg.reps ? String(tg.reps) : ""), "numeric", "reps");
@@ -1130,7 +1571,20 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       pl.appendChild(icon("play"));
       row.appendChild(pl);
     } else if (type === "touch") {
-      field("cm", prev && prev.done && prev.cm ? prev.cm : "", "decimal", "height in cm");
+      // −/+ buttons so a height can be logged between jumps without the keyboard (chalky hands).
+      var minus = btn("stp", "−", null, "1 cm lower");
+      row.appendChild(minus);
+      var bestPrev = bestEver(it.k, "cm", w.id);
+      var cx = field("cm", prev && prev.done && prev.cm ? prev.cm : "", "decimal", "height in cm");
+      var plus = btn("stp", "+", null, "1 cm higher");
+      row.appendChild(plus);
+      var step = function (d) {
+        var v = num(cx.value); if (v == null) v = num(cx.placeholder); if (v == null) v = bestPrev;
+        if (v == null) v = num(S.settings.reach) ? num(S.settings.reach) + 60 : 290;
+        cx.value = String(Math.round(v + d)); cx.dispatchEvent(new Event("input"));
+      };
+      minus.addEventListener("click", function () { step(-1); });
+      plus.addEventListener("click", function () { step(1); });
     }
     var chk = btn("chk", null, function () { toggleSet(it, i, row, chk); }, "Complete set " + (i + 1));
     chk.appendChild(icon("check"));
@@ -1158,7 +1612,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     if (S.settings.rest && it.rest > 0) startRest(it.rest, nextUp(it, i));
   }
   function nextUp(it, i) {
-    var w = S.wo, c = ctx(w.wk), items = SESSIONS[w.k].items, log = S.logs[w.id];
+    var w = S.wo, c = ctx(w.wk, w.ds), items = SESSIONS[w.k].items, log = S.logs[w.id];
     for (var a = items.indexOf(it); a < items.length; a++) {
       var x = items[a], n = rowCount(log, x, c);
       for (var j = (x === it ? 0 : 0); j < n; j++) {
@@ -1219,8 +1673,88 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     Object.keys(S.logs).forEach(function (id) { if (id === exceptId) return; var v = bestIn(S.logs[id], ek, f); if (v != null && (best == null || v > best)) best = v; });
     return best;
   }
+  // ---------- suggested weight ----------
+  function roundTo(v, step) { return Math.round(v / step) * step; }
+  function suggestKg(ds, it, c) {
+    if (logType(it, c.ph) !== "kgreps") return null;
+    var prev = prevSets(ds, it.k); if (!prev) return null;
+    var done = prev.sets.filter(function (s) { return s.done && num(s.kg) != null && num(s.kg) > 0; });
+    if (!done.length) return null;
+    var top = Math.max.apply(null, done.map(function (s) { return num(s.kg); }));
+    var pw = prev.week, prevPh = pw != null && pw > 0 ? phaseOf(pw) : c.ph, prevDl = pw != null && pw > 0 && isDeload(pw);
+    var tg = target(it, c.ph).reps, step = it.inc || 2.5;
+    var hit = !!tg && done.length >= setCount(it, { ph: prevPh, dl: false, adj: 0 }) && done.every(function (s) { return (num(s.reps) || 0) >= tg; });
+    if (c.dl) return { kg: roundTo(top * 0.9, step), why: "deload, about 90% of last time" };
+    if (prevDl) return { kg: roundTo(top / 0.9, step), why: "back to full weight after the deload" };
+    if (prevPh !== c.ph) return { kg: top, why: "new block: same weight, new reps" };
+    if (hit && it.inc) return { kg: top + it.inc, why: "all reps last time, so +" + kgOut(it.inc) + " " + unit() };
+    if (hit) return { kg: top, why: "all reps last time: add a rep or slow the lowering" };
+    return { kg: top, why: "repeat until every rep is there" };
+  }
+
+  // ---------- skip one exercise ----------
+  var EX_SKIP = ["Sore or in pain", "No equipment", "Short on time", "Other"];
+  function openSkipEx(it) {
+    var w = S.wo, c = ctx(w.wk, w.ds), body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", "The workout can still be finished without it."));
+    var row = el("div", "chips");
+    EX_SKIP.forEach(function (why) {
+      row.appendChild(btn("chip", why, function () {
+        var l = ensureLog(w.ds, w.k, w.wk); if (!l.ex[it.k]) l.ex[it.k] = { sets: [] };
+        l.ex[it.k].skip = why; touchLog(w.id); closeSheet(); refreshCard(it); paintWoProgress();
+      }));
+    });
+    body.appendChild(row);
+    openSheet("Skip " + itemName(it, c.ph) + "?", body);
+  }
+
+  // ---------- one exercise's history ----------
+  function setText(type, s) {
+    if (type === "kgreps") return (s.kg ? kgOut(s.kg) : "–") + "×" + (s.reps || "–");
+    if (type === "reps") return s.reps || "✓";
+    if (type === "time") return (s.secs || "–") + "s";
+    if (type === "touch") return s.cm || "✓";
+    return "✓";
+  }
+  function openExHistory(it, c) {
+    var rows = [];
+    Object.keys(S.logs).forEach(function (id) {
+      var l = S.logs[id], e = l && l.ex && l.ex[it.k];
+      if (!e || !e.sets || !parseISO(l.date)) return;
+      var done = e.sets.filter(function (s) { return s.done; });
+      if (done.length) rows.push({ date: l.date, sets: done, wk: typeof l.week === "number" ? l.week : weekOf(parseISO(l.date)) });
+    });
+    rows.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    if (!rows.length) { body.appendChild(el("p", "muted", "Nothing logged for this exercise yet.")); openSheet(itemName(it, c.ph), body); return; }
+    var f = { kgreps: "kg", touch: "cm", time: "secs", reps: "reps" };
+    var pts = [];
+    rows.forEach(function (r) {
+      var type = logType(it, phaseOf(Math.max(1, r.wk))), key = f[type];
+      if (!key) return;
+      var best = null; r.sets.forEach(function (s) { var v = num(s[key]); if (v != null && (best == null || v > best)) best = v; });
+      if (best != null) pts.push({ date: r.date, v: key === "kg" ? num(kgOut(best)) : best, key: key });
+    });
+    var key0 = pts.length ? pts[pts.length - 1].key : null;
+    pts = pts.filter(function (p) { return p.key === key0; });
+    if (pts.length >= 2) {
+      var lbl = { kg: unit(), cm: "cm", secs: "s", reps: "reps" }[key0];
+      body.appendChild(el("p", "muted", "Best set each session (" + lbl + ")"));
+      body.appendChild(lineChart(pts, { unit: lbl }));
+    }
+    var list = el("ul", "rows");
+    rows.slice(-12).reverse().forEach(function (r) {
+      var type = logType(it, phaseOf(Math.max(1, r.wk))), li = el("li");
+      li.appendChild(el("span", null, fmt(parseISO(r.date), { day: "numeric", month: "short" })));
+      li.appendChild(el("span", "r", r.sets.map(function (s) { return setText(type, s); }).join(", ")));
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+    openSheet(itemName(it, c.ph), body);
+  }
+
   function showSummary(w) {
-    var l = S.logs[w.id], t = totals(l, w.k, w.wk), sess = SESSIONS[w.k], c = ctx(w.wk);
+    var l = S.logs[w.id], t = totals(l, w.k, w.wk), sess = SESSIONS[w.k], c = ctx(w.wk, w.ds);
     var body = el("div", "sheet-body"); body.style.padding = "0";
     body.appendChild(el("p", "muted", sess.title + " · " + fmt(parseISO(w.ds), { weekday: "long", day: "numeric", month: "short" })));
     var g = el("div", "statgrid");
@@ -1433,10 +1967,16 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
 
   // =============== PROGRESS ===============
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  // Best approach touch per day, from Gym A logs and jump tests.
   function touchPoints() {
-    return Object.keys(S.logs).map(function (id) { var l = S.logs[id]; return l && parseISO(l.date) ? { date: l.date, cm: bestIn(l, "approach", "cm") } : null; })
-      .filter(function (p) { return p && p.cm != null && p.cm >= 150 && p.cm <= 400; })
-      .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var by = {};
+    function add(ds, v) { if (v != null && v >= 150 && v <= 400 && parseISO(ds) && (by[ds] == null || v > by[ds])) by[ds] = v; }
+    Object.keys(S.logs).forEach(function (id) { var l = S.logs[id]; if (l) add(l.date, bestIn(l, "approach", "cm")); });
+    Object.keys(S.days).forEach(function (ds) { var t = S.days[ds].test; if (t) add(ds, t.touch); });
+    return Object.keys(by).sort().map(function (ds) { return { date: ds, cm: by[ds] }; });
+  }
+  function dayPoints(get) {
+    return Object.keys(S.days).sort().map(function (ds) { var v = get(S.days[ds]); return v == null ? null : { date: ds, v: v }; }).filter(function (p) { return p; });
   }
   function renderProgress() {
     var box = $("view-progress"); box.innerHTML = "";
@@ -1468,6 +2008,11 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     else cc.appendChild(chart(pts));
     box.appendChild(cc);
 
+    box.appendChild(testsCard(reach));
+    box.appendChild(bodyCard());
+    box.appendChild(painCard());
+    box.appendChild(loadCard());
+
     var pc = el("section", "card"); pc.appendChild(el("h3", null, "Personal bests"));
     var pl = el("ul", "rows");
     PBS.forEach(function (x) {
@@ -1493,8 +2038,8 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       var mon = addDays(thisMon, -7 * i), planned = 0, done = 0;
       for (var d = 0; d < 7; d++) {
         var date = addDays(mon, d), ds = iso(date), wk = weekOf(date), p = dayPlan(date);
-        planned += p.planned.length;
-        p.keys.forEach(function (k) { if (sessionState(S.logs[logId(ds, k)], k, wk) === "done") done++; });
+        p.planned.forEach(function (k) { if (!skipOf(ds, k)) planned++; });
+        p.keys.forEach(function (k) { if (stateOf(ds, k, wk) === "done") done++; });
       }
       var b = el("div", "bar" + (planned && done >= planned ? " full" : "") + (i === 0 ? " now" : ""));
       var col = el("div", "col"), fill = el("i"); fill.style.height = (planned ? Math.min(100, Math.round(done / planned * 100)) : 0) + "%";
@@ -1530,6 +2075,154 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     s += '<text x="' + pl + '" y="' + (H - 6) + '" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(pts[0].date), { day: "numeric", month: "short" })) + "</text>";
     if (pts.length > 1) s += '<text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(lp.date), { day: "numeric", month: "short" })) + "</text>";
     var d = el("div"); d.innerHTML = s + "</svg>"; return d;
+  }
+  // Generic small line chart. pts: [{date, v}] oldest first. o: { unit, lo, hi, lines: [[value, label]], dec }
+  function lineChart(pts, o) {
+    o = o || {};
+    var W = 340, H = 150, pl = 10, pr = 10, pt = 16, pb = 24;
+    var vals = pts.map(function (p) { return p.v; }), extra = (o.lines || []).map(function (l) { return l[0]; });
+    var lo = o.lo != null ? o.lo : Math.min.apply(null, vals.concat(extra)), hi = o.hi != null ? o.hi : Math.max.apply(null, vals.concat(extra));
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    var pad = o.lo != null ? 0 : (hi - lo) * 0.15; lo -= pad; hi += o.hi != null ? 0 : pad;
+    function y(v) { return pt + (hi - v) / (hi - lo) * (H - pt - pb); }
+    function x(i) { return pts.length < 2 ? W / 2 : pl + 8 + i * (W - pl - pr - 16) / (pts.length - 1); }
+    function lab(v) { return esc(o.dec ? (Math.round(v * 10) / 10).toFixed(1) : String(Math.round(v))); }
+    var f = 'font-family="Geist Mono, monospace"';
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.label || "Trend") + '">';
+    (o.lines || []).forEach(function (r) {
+      s += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(r[0]).toFixed(1) + '" y2="' + y(r[0]).toFixed(1) + '" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1"/>';
+      s += '<text x="' + pl + '" y="' + (y(r[0]) - 5).toFixed(1) + '" fill="var(--muted)" ' + f + ' font-size="10">' + esc(r[1]) + "</text>";
+    });
+    if (pts.length > 1) s += '<polyline fill="none" stroke="' + (o.color || "var(--accent)") + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(function (p, i) { return x(i).toFixed(1) + "," + y(p.v).toFixed(1); }).join(" ") + '"/>';
+    pts.forEach(function (p, i) {
+      var last = i === pts.length - 1;
+      s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (last ? 5 : 3) + '" fill="' + (last ? (o.color || "var(--accent)") : "var(--surface)") + '" stroke="' + (o.color || "var(--accent)") + '" stroke-width="2"/>';
+    });
+    var lp = pts[pts.length - 1], lx = x(pts.length - 1);
+    s += '<text x="' + Math.min(lx, W - pr - 4).toFixed(1) + '" y="' + (y(lp.v) - 10).toFixed(1) + '" text-anchor="end" fill="var(--ink)" ' + f + ' font-size="11" font-weight="700">' + lab(lp.v) + (o.unit ? " " + esc(o.unit) : "") + "</text>";
+    s += '<text x="' + pl + '" y="' + (H - 6) + '" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(pts[0].date), { day: "numeric", month: "short" })) + "</text>";
+    if (pts.length > 1) s += '<text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" fill="var(--muted)" ' + f + ' font-size="10">' + esc(fmt(parseISO(lp.date), { day: "numeric", month: "short" })) + "</text>";
+    var d = el("div"); d.innerHTML = s + "</svg>"; return d;
+  }
+  function delta(a, b, u, dec) { var dlt = b - a, r = dec ? Math.round(dlt * 10) / 10 : Math.round(dlt); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r) + " " + u; }
+
+  // ---------- jump tests ----------
+  var TESTS = [["touch", "Approach touch", "Run up, one or two feet, highest touch"], ["block", "Standing jump reach", "Two feet, no step, highest touch"], ["broad", "Broad jump", "Two feet, distance to the heels"]];
+  function testsCard(reach) {
+    var c = el("section", "card");
+    var h = el("div", "card-head"); h.appendChild(el("h3", null, "Jump tests"));
+    h.appendChild(btn("btn-sm", "Log a test", function () { openTestSheet(); }));
+    c.appendChild(h);
+    var any = false, list = el("ul", "rows");
+    TESTS.forEach(function (t) {
+      var pts = dayPoints(function (d) { return d.test && d.test[t[0]] != null ? d.test[t[0]] : null; });
+      if (!pts.length) return;
+      any = true;
+      var li = el("li"), first = pts[0].v, last = pts[pts.length - 1].v;
+      li.appendChild(el("span", null, t[1]));
+      var txt = last + " cm" + (pts.length > 1 ? " · " + delta(first, last, "cm") : "");
+      if (t[0] === "touch" && reach) txt += " · vert " + Math.round(last - reach);
+      if (t[0] === "block" && reach) txt += " · vert " + Math.round(last - reach);
+      li.appendChild(el("span", "r", txt));
+      list.appendChild(li);
+    });
+    if (!any) c.appendChild(el("p", "muted", "Test at the end of each deload week (weeks 4, 8 and 12). Logging touch, standing reach and broad jump shows whether strength is turning into height."));
+    else {
+      c.appendChild(list);
+      var bpts = dayPoints(function (d) { return d.test && d.test.broad != null ? d.test.broad : null; });
+      if (bpts.length > 1) { c.appendChild(el("p", "muted", "Broad jump")); c.appendChild(lineChart(bpts, { unit: "cm", label: "Broad jump" })); }
+      var spts = dayPoints(function (d) { return d.test && d.test.block != null ? d.test.block : null; });
+      if (spts.length > 1) { c.appendChild(el("p", "muted", "Standing jump reach")); c.appendChild(lineChart(spts, { unit: "cm", label: "Standing jump reach" })); }
+    }
+    return c;
+  }
+  function openTestSheet() {
+    var body = el("div", "sheet-body"); body.style.padding = "0";
+    body.appendChild(el("p", "muted", "Fresh day, full warm-up, best of 3–5 tries. Leave a box empty to skip it."));
+    var date = el("input", "val wide"); date.type = "date"; date.value = todayISO(); date.max = todayISO();
+    var dl = el("label", "frow"); dl.appendChild(lbl("Date")); dl.appendChild(date); body.appendChild(dl);
+    var inputs = {};
+    TESTS.forEach(function (t) {
+      var x = el("input", "val"); x.type = "text"; x.inputMode = "decimal"; x.placeholder = "cm";
+      var row = el("label", "frow"); row.appendChild(lbl(t[1], t[2])); row.appendChild(x); body.appendChild(row);
+      inputs[t[0]] = x;
+    });
+    var bw = el("input", "val"); bw.type = "text"; bw.inputMode = "decimal"; bw.placeholder = unit();
+    var br = el("label", "frow"); br.appendChild(lbl("Bodyweight", "Optional")); br.appendChild(bw); body.appendChild(br);
+    function fill() {
+      var r = S.days[date.value], t = r && r.test;
+      TESTS.forEach(function (x) { inputs[x[0]].value = t && t[x[0]] != null ? String(t[x[0]]) : ""; });
+      bw.value = r && r.bw ? kgOut(r.bw) : "";
+    }
+    fill(); date.addEventListener("change", fill);
+    openSheet("Log a jump test", body, [{ label: "Save", onClick: function () {
+      var ds = date.value; if (!parseISO(ds)) return;
+      var t = {}, any = false;
+      TESTS.forEach(function (x) { var v = num(inputs[x[0]].value); if (v != null && v > 0 && v < 500) { t[x[0]] = v; any = true; } });
+      var r = ensureDay(ds);
+      if (any) r.test = t; else delete r.test;
+      var b = num(kgIn(bw.value)); if (b != null && b > 30 && b < 250) r.bw = Math.round(b * 10) / 10;
+      touchDay(ds); closeSheet(); renderProgress();
+    } }]);
+  }
+
+  // ---------- bodyweight ----------
+  function bodyCard() {
+    var c = el("section", "card"); c.appendChild(el("h3", null, "Bodyweight"));
+    var pts = dayPoints(function (d) { return d.bw != null ? num(kgOut(d.bw)) : null; });
+    if (!pts.length) { c.appendChild(el("p", "muted", "Add your weight in the daily check-in now and then. Strength for your size matters for jumping.")); return c; }
+    var last = pts[pts.length - 1], cut = iso(addDays(new Date(), -28)), old = pts.filter(function (p) { return p.date <= cut; });
+    var big = el("div", "big"); big.appendChild(el("strong", "mid", String(last.v))); big.appendChild(el("span", "muted", unit()));
+    if (old.length) big.appendChild(el("span", "muted", delta(old[old.length - 1].v, last.v, unit(), true) + " in 4 weeks"));
+    c.appendChild(big);
+    if (pts.length > 1) c.appendChild(lineChart(pts.slice(-40), { unit: unit(), dec: true, label: "Bodyweight", color: "var(--p1)" }));
+    return c;
+  }
+
+  // ---------- pain ----------
+  function painCard() {
+    var c = el("section", "card"); c.appendChild(el("h3", null, "Knee & Achilles pain"));
+    var cut = iso(addDays(new Date(), -56));
+    var pts = dayPoints(function (d) { return d.ci && d.ci.pain != null ? d.ci.pain : null; }).filter(function (p) { return p.date >= cut; });
+    if (!pts.length) { c.appendChild(el("p", "muted", "Your daily check-ins chart here: a trend a physio can use, and an early warning before a tendon flares up.")); return c; }
+    function avg(a) { return a.length ? a.reduce(function (s, p) { return s + p.v; }, 0) / a.length : null; }
+    var wk1 = iso(addDays(new Date(), -7)), wk2 = iso(addDays(new Date(), -14));
+    var a1 = avg(pts.filter(function (p) { return p.date > wk1; })), a2 = avg(pts.filter(function (p) { return p.date > wk2 && p.date <= wk1; }));
+    if (a1 != null) {
+      var trend = a2 == null ? "" : a1 > a2 + 0.5 ? " · up from " + a2.toFixed(1) + " last week" : a1 < a2 - 0.5 ? " · down from " + a2.toFixed(1) + " last week" : " · steady";
+      c.appendChild(el("p", "muted", "This week's average " + a1.toFixed(1) + "/10" + trend));
+      if (a2 != null && a1 >= 4 && a1 > a2) c.appendChild(el("p", "note", "Pain is climbing. Keep plyos halved, do Home A's holds daily, and see a physio if it's still rising next week."));
+    }
+    c.appendChild(lineChart(pts, { lo: 0, hi: 10, lines: [[4, "4 amber"], [6, "6 red"]], label: "Pain over 8 weeks", color: "var(--bad)" }));
+    return c;
+  }
+
+  // ---------- volleyball load ----------
+  function loadCard() {
+    var c = el("section", "card"); c.appendChild(el("h3", null, "Volleyball load"));
+    c.appendChild(el("p", "muted", "Minutes × effort, each week. Spikes are when knees get angry."));
+    var thisMon = mondayOf(new Date()), weeks = [];
+    for (var i = 7; i >= 0; i--) {
+      var mon = addDays(thisMon, -7 * i), sum = 0, n = 0;
+      for (var d = 0; d < 7; d++) { var r = S.days[iso(addDays(mon, d))]; if (r && r.vb) { sum += vbLoad(r.vb); n++; } }
+      weeks.push({ mon: mon, load: sum, n: n });
+    }
+    var max = Math.max.apply(null, weeks.map(function (w) { return w.load; }).concat([1]));
+    if (max <= 1) { c.appendChild(el("p", "muted", "Log volleyball from the Today tab after practice and your weekly load builds up here.")); return c; }
+    var prev4 = weeks.slice(3, 7).filter(function (w) { return w.load > 0; }), base = prev4.length ? prev4.reduce(function (s, w) { return s + w.load; }, 0) / prev4.length : 0;
+    var now = weeks[7].load;
+    var bars = el("div", "bars");
+    weeks.forEach(function (w, i) {
+      var b = el("div", "bar" + (i === 7 ? " now" : "") + (base && w.load > base * 1.3 ? " spike" : ""));
+      var col = el("div", "col"), fill = el("i"); fill.style.height = Math.round(w.load / max * 100) + "%";
+      col.appendChild(fill); b.appendChild(col);
+      b.appendChild(el("span", null, w.load ? String(Math.round(w.load / 10) * 10) : "0"));
+      b.setAttribute("aria-label", "Week of " + fmt(w.mon, { day: "numeric", month: "short" }) + ": load " + w.load + " from " + w.n + " sessions");
+      bars.appendChild(b);
+    });
+    c.appendChild(bars);
+    if (base && now > base * 1.3 && prev4.length >= 2) c.appendChild(el("p", "note", "Big volleyball week: " + Math.round(now / base * 100 - 100) + "% above your recent average. Keep gym jumps low until it settles."));
+    return c;
   }
 
   // =============== SETTINGS ===============
@@ -1645,7 +2338,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
   function focusIn(node) { var a = document.activeElement; return !!(a && node.contains(a) && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")); }
   function exportLog() {
     if (!S.downloads) return;
-    var data = JSON.stringify({ exported: new Date().toISOString(), settings: S.settings, logs: S.logs }, null, 2);
+    var data = JSON.stringify({ exported: new Date().toISOString(), settings: S.settings, logs: S.logs, days: S.days }, null, 2);
     var name = S.local ? "road-to-the-rim-backup-" + todayISO() + ".json" : "road-to-the-rim-log.json";
     S.downloads.save({ filename: name, data: data }).then(function () {
       if (!S.local) return;
@@ -1662,7 +2355,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       '<p class="muted">Weeks 4 and 8 are deloads that end with a test. Week 12 is a taper and test, then the next cycle starts at week 1.</p>' +
       '<ul class="plain"><li>Start each cycle\'s lifts a little heavier than week 1 of the last one. Each exercise shows last cycle\'s best.</li><li>Raise the depth-jump box 5–10 cm if ground contacts stay quick.</li><li>Push approach speed from week 1.</li><li>If your touch stalls for a whole cycle, hold strength steady and spend more time on speed and technique.</li></ul>' +
       '<p class="muted">Built on THP\'s published ideas: strength, plyometrics, periodization, tendon management and technique, trained together every week.</p>',
-    rules: '<ul class="plain"><li><b>Every jump is a test.</b> Full effort, full rest, against a target. Two clearly short jumps in a row and you\'re done jumping for the day.</li><li><b>Expect a dip</b> in weeks 2–3 of each block. It comes back higher after the deload.</li><li><b>Volleyball counts.</b> In heavy volleyball weeks, cut gym jumps first and keep the lifting.</li><li><b>Progress</b>: week 1 of a block leave 3 reps in the tank; weeks 2–3 add 2.5–5 kg while reps stay fast. Deloads: half the sets at about 90%.</li></ul>',
+    rules: '<ul class="plain"><li><b>Check in before you train.</b> Pain 4–5, heavy legs or a hard volleyball session the day before halves jumps and plyos; pain 6+ switches them off. "Train as written anyway" overrides it for the day.</li><li><b>Suggested weights</b> come from your last session: hit every rep and barbell lifts go up 2.5 kg; miss reps and the weight stays. Deloads drop to about 90%.</li><li><b>Every jump is a test.</b> Full effort, full rest, against a target. Two clearly short jumps in a row and you\'re done jumping for the day.</li><li><b>Expect a dip</b> in weeks 2–3 of each block. It comes back higher after the deload.</li><li><b>Volleyball counts.</b> In heavy volleyball weeks, cut gym jumps first and keep the lifting.</li><li><b>Progress</b>: week 1 of a block leave 3 reps in the tank; weeks 2–3 add 2.5–5 kg while reps stay fast. Deloads: half the sets at about 90%.</li></ul>',
     pain: '<div class="light" style="--c:var(--good)"><b>Green · 0–3/10</b><span>Mild and gone by next morning. Train as written.</span></div>' +
       '<div class="light" style="--c:var(--warn)"><b>Amber · 4–5/10</b><span>Or sore next morning. Halve jumps and plyos, keep lifting, do Home A\'s holds daily.</span></div>' +
       '<div class="light" style="--c:var(--bad)"><b>Red · 6+/10</b><span>Or worse week to week. Stop plyos, keep holds and pain-free lifting, and see a physio.</span></div>' +
@@ -1683,14 +2376,14 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     var box = $("toast");
     if (!S.ready || !S.settings.remind || S.wo) { box.hidden = true; return; }
     var now = new Date(), ds = iso(now), mins = now.getHours() * 60 + now.getMinutes(), p = dayPlan(now), wk = weekOf(now);
-    var keys = p.planned.slice().sort(function (a, b) { return (toMins(S.settings.times[a]) || 0) - (toMins(S.settings.times[b]) || 0); });
+    var keys = p.planned.slice().sort(function (a, b) { return (toMins(timeOf(a)) || 0) - (toMins(timeOf(b)) || 0); });
     dueNow = null;
     keys.forEach(function (k) {
       if (dueNow) return;
-      var t = toMins(S.settings.times[k]);
+      var t = toMins(timeOf(k));
       if (t == null || mins < t - 15) return;
       var id = logId(ds, k);
-      if (dismissed[id]) return;
+      if (dismissed[id] || skipOf(ds, k)) return;
       if (sessionState(S.logs[id], k, wk) === "done") return;
       var tt = totals(S.logs[id], k, wk);
       dueNow = { k: k, id: id, ds: ds, t: t, done: tt.done, tot: tt.tot };
@@ -1698,7 +2391,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     if (!dueNow) { box.hidden = true; return; }
     var msg = $("toastMsg"); msg.textContent = "";
     msg.appendChild(el("b", null, SESSIONS[dueNow.k].title + " · " + SESSIONS[dueNow.k].sub));
-    msg.appendChild(document.createTextNode(mins < dueNow.t ? "Starts in " + (dueNow.t - mins) + " min" : dueNow.done > 0 ? dueNow.done + "/" + dueNow.tot + " sets done" : "Due at " + S.settings.times[dueNow.k]));
+    msg.appendChild(document.createTextNode(mins < dueNow.t ? "Starts in " + (dueNow.t - mins) + " min" : dueNow.done > 0 ? dueNow.done + "/" + dueNow.tot + " sets done" : "Due at " + timeOf(dueNow.k)));
     $("toastGo").textContent = dueNow.done > 0 ? "Continue" : "Start";
     box.hidden = false;
   }
@@ -1780,6 +2473,24 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
     checkDue();
   }
 
+  // Home-screen shortcuts (long-press the app icon) open ./?go=start or ./?go=vb.
+  var launchGo = (/[?&]go=([a-z]+)/.exec(location.search) || [])[1] || "";
+  function runLaunchAction() {
+    var g = launchGo; launchGo = "";
+    if (!g) return;
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    var ds = todayISO(), date = parseISO(ds), wk = weekOf(date), p = dayPlan(date);
+    if (g === "start") {
+      S.selDate = ds; go("today");
+      for (var i = 0; i < p.keys.length; i++) {
+        var st = stateOf(ds, p.keys[i], wk);
+        if (st === "new" || st === "part") { openWorkout(ds, p.keys[i]); return; }
+      }
+      setStatus("Nothing left to train today. Enjoy the rest.");
+      setTimeout(function () { setStatus(""); }, 4000);
+    } else if (g === "vb") { S.selDate = ds; go("today"); openVbSheet(ds); }
+  }
+
   // =============== boot ===============
   var startHash = location.hash.slice(1);
   if (startHash === "workout") startHash = "today";
@@ -1817,6 +2528,16 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       if (b) S.settings = parseSettings(b);
       if (stable(S.settings) !== before) { planCache.key = null; applyTheme(); refreshAfterData(); }
     }, function () {});
+    db.collection("days").onSnapshot(function (snap) {
+      var before = stable(S.days);
+      snap.docs.forEach(function (d) {
+        if (busy("day:" + d.id) || !parseISO(d.id)) return;
+        S.days[d.id] = normDay(d.data(), d.id);
+      });
+      snap.docChanges().forEach(function (ch) { if (ch.type === "removed" && !busy("day:" + ch.doc.id)) delete S.days[ch.doc.id]; });
+      if (stable(S.days) !== before) refreshAfterData();
+      if (!S.launched) { S.launched = true; setTimeout(runLaunchAction, 150); }
+    }, function () { if (!S.launched) { S.launched = true; setTimeout(runLaunchAction, 150); } });
   }, function () { clearTimeout(loadTimer); S.ready = true; checkDue(); setStatus("Saving is off in this view."); });
 
   // =============== phone storage (standalone install, no claude.ai) ===============
@@ -1824,9 +2545,13 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
   function localLoad() {
     try {
       var d = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
-      if (d && typeof d === "object") return { settings: d.settings && typeof d.settings === "object" ? d.settings : null, logs: d.logs && typeof d.logs === "object" ? d.logs : {} };
+      if (d && typeof d === "object") return {
+        settings: d.settings && typeof d.settings === "object" ? d.settings : null,
+        logs: d.logs && typeof d.logs === "object" ? d.logs : {},
+        days: d.days && typeof d.days === "object" ? d.days : {}
+      };
     } catch (e) {}
-    return { settings: null, logs: {} };
+    return { settings: null, logs: {}, days: {} };
   }
   function localApi() {
     var data = localLoad();
@@ -1839,13 +2564,14 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
       });
     }
     var db = {
-      collection: function () {
+      collection: function (name) {
+        if (!data[name] || typeof data[name] !== "object") data[name] = {};
         return {
           onSnapshot: function (cb) {
-            setTimeout(function () { cb({ docs: Object.keys(data.logs).map(function (id) { return snapOf(id, data.logs[id]); }), docChanges: function () { return []; }, metadata: { fromCache: false } }); }, 0);
+            setTimeout(function () { var st = data[name]; cb({ docs: Object.keys(st).map(function (id) { return snapOf(id, st[id]); }), docChanges: function () { return []; }, metadata: { fromCache: false } }); }, 0);
             return function () {};
           },
-          doc: function (id) { return { set: function (b) { return write(function () { data.logs[id] = clone(b); }); } }; }
+          doc: function (id) { return { set: function (b) { return write(function () { data[name][id] = clone(b); }); } }; }
         };
       },
       doc: function () {
@@ -1886,6 +2612,7 @@ button.set-row { border: 0; background: transparent; text-align: left; cursor: p
         if (!window.confirm("Restore " + ids.length + " workout" + (ids.length === 1 ? "" : "s") + " and your settings from this backup? Workouts on the same day are replaced; others are kept.")) return;
         var cur = localLoad();
         ids.forEach(function (id) { cur.logs[id] = normLog(obj.logs[id]); });
+        if (obj.days && typeof obj.days === "object") Object.keys(obj.days).forEach(function (ds) { if (parseISO(ds)) cur.days[ds] = normDay(obj.days[ds], ds); });
         if (obj.settings && typeof obj.settings === "object") cur.settings = parseSettings(obj.settings);
         try { localStorage.setItem(LOCAL_KEY, JSON.stringify(cur)); } catch (e) { setStatus("Couldn't restore: this phone's storage for the app is full."); return; }
         location.reload();

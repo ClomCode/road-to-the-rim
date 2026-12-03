@@ -1,5 +1,5 @@
 // Road to the Rim offline worker. Version changes whenever index.html changes.
-var CACHE = "rttr-b48bfaadb3";
+var CACHE = "rttr-a8b89e8f7a";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 var FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
